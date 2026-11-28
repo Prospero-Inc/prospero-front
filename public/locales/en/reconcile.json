@@ -1,0 +1,91 @@
+{
+  "title": "Reconcile with the bank",
+  "lede": "This compares each account with its bucket. Home's 'Left' adds up all three buckets.",
+  "bolsa": {
+    "necesidad": {
+      "name": "BAC · Needs",
+      "account": "BAC"
+    },
+    "deseo": {
+      "name": "Agrícola · Wants",
+      "account": "Agrícola"
+    }
+  },
+  "askFirst": "Enter {{account}}'s available balance today",
+  "available": "Available today",
+  "amountLabel": "{{account}} available balance",
+  "invalidAmount": "Enter a valid amount, e.g. 155.00",
+  "onlyOne": "You can enter just one bucket; reconcile the other whenever you want.",
+  "eq": {
+    "base": "Base {{date}}",
+    "budgeted": "+ Pay",
+    "spent": "− Spent",
+    "expected": "= Expected"
+  },
+  "expected": "Expected",
+  "split": {
+    "current": "from this period",
+    "before": "from before"
+  },
+  "pill": {
+    "ok": "Matches ✓",
+    "less": "You have {{amount}} less",
+    "more": "You have {{amount}} more"
+  },
+  "savingsHelp": "Used savings? Record them as Extra income going to this bucket.",
+  "wrongBag": "Most likely an expense is in the wrong bucket or you moved money between accounts",
+  "registerExpense": "Record as expense",
+  "hint": {
+    "unpaidFixed": "{{name}}, {{amount}}, not marked",
+    "mark": "Mark",
+    "extraIncome_one": "{{count}} Extra income, {{amount}}, added to this account",
+    "extraIncome_other": "{{count}} Extra incomes, {{amount}}, added to this account",
+    "sameDay_one": "{{count}} expense dated on the last reconcile day, {{amount}}, left out",
+    "sameDay_other": "{{count}} expenses dated on the last reconcile day, {{amount}}, left out"
+  },
+  "alert": {
+    "gmailTitle": "Gmail disconnected",
+    "gmailHint": "BAC expenses aren't coming in",
+    "gmailAction": "Reconnect",
+    "pendingTitle_one": "{{count}} movement to review",
+    "pendingTitle_other": "{{count}} movements to review",
+    "pendingHint": "Unconfirmed, they don't count in any bucket",
+    "pendingAction": "Review",
+    "unconvertedTitle_one": "{{count}} bank alert not recorded",
+    "unconvertedTitle_other": "{{count}} bank alerts not recorded",
+    "unconvertedHint": "They didn't become expenses",
+    "unconvertedAction": "Record",
+    "duplicatesTitle_one": "{{count}} possible duplicate",
+    "duplicatesTitle_other": "{{count}} possible duplicates",
+    "duplicatesHint": "If they were different purchases, they're missing",
+    "duplicatesAction": "Review"
+  },
+  "save": {
+    "first": "Save as starting point",
+    "adjust": "Adjust and save"
+  },
+  "confirm": {
+    "title": "Adjust and save?",
+    "description": "The real balance becomes the new starting point; the differences stay in the history.",
+    "difference": "{{amount}} difference",
+    "startingPoint": "Starting point",
+    "gmailWarn": "Gmail is disconnected, so BAC expenses may be missing. If you adjust now, that difference is saved."
+  },
+  "history": {
+    "title": "History",
+    "ok": "Matched ✓",
+    "less": "{{amount}} less",
+    "more": "{{amount}} more",
+    "start": "Starting point",
+    "deleteLabel": "Delete the {{name}} reconcile from {{date}}",
+    "confirmTitle": "Delete this reconcile?",
+    "confirmDescription": "If it was that bucket's latest, the starting point goes back to the previous one.",
+    "confirmLabel": "Delete"
+  },
+  "toast": {
+    "saved": "Reconcile saved",
+    "deleted": "Reconcile deleted",
+    "error": "Couldn't save"
+  },
+  "loadWhat": "the reconcile"
+}

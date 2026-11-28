@@ -5,6 +5,7 @@ import {
   ListRow as Row
 } from '@/components/design/settings'
 import {
+  BankIcon,
   BellIcon,
   CalculatorIcon,
   CheckIcon,
@@ -157,6 +158,12 @@ export default function MorePage() {
                 chevron
               )
             }
+          />
+          <Row
+            href="/reconcile"
+            icon={<IconBox icon={<BankIcon boxSize="18px" />} />}
+            label={t('more.reconcile')}
+            value={chevron}
           />
           <Row
             href="/settings/shortcut"

@@ -25,7 +25,8 @@ const READABLE_PATHS = new Set([
   'notifications/preferences',
   'shortcuts/tokens',
   'shortcuts/status',
-  'wallet-cards'
+  'wallet-cards',
+  'reconciliation'
 ])
 
 const toQuery = (query: NextApiRequest['query']): Record<string, string> =>

@@ -18,7 +18,8 @@ const APP_SHELL_ROUTES = [
   '/settings',
   '/more',
   '/movements',
-  '/review'
+  '/review',
+  '/reconcile'
 ]
 
 export const usesAppShell = (pathname: string): boolean =>
@@ -27,7 +28,7 @@ export const usesAppShell = (pathname: string): boolean =>
   )
 
 // Sub-screens: they go back with the top bar's X or "‹ Más" instead.
-const NO_TAB_BAR_ROUTES = ['/review', '/settings/']
+const NO_TAB_BAR_ROUTES = ['/review', '/reconcile', '/settings/']
 
 const hasTabBarOn = (pathname: string) =>
   !NO_TAB_BAR_ROUTES.some(route =>
