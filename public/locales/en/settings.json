@@ -267,7 +267,11 @@
       "question": "Which category do its expenses go to?",
       "sheetHelp": "A merchant we already know always wins: if Pollo Campero is a Want, it stays a Want with any card.",
       "save": "Save",
-      "nameTaken": "You already have another card with that name"
+      "nameTaken": "You already have another card with that name",
+      "delete": "Delete card",
+      "confirmDelete": "Delete {{name}}?",
+      "confirmDeleteDescription": "Its movements stay. If you use it with the shortcut again, it shows up as New again.",
+      "deletedToast": "Card deleted"
     },
     "tokens": {
       "title": "Tokens",
