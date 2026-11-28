@@ -116,7 +116,9 @@ there); it's unrelated to the login gate.
   install from `NEXT_PUBLIC_SHORTCUT_ICLOUD_URL` (build arg; unset = disabled button), the
   Shortcuts path. "Ver con capturas" only shows once a screenshot in `screenshots.ts`
   (`public/assets/shortcut/paso-N.png`) is marked available. Once working: "Funcionando", Wallet
-  cards (category chosen in `WalletCardSheet`, PATCH on "Guardar") and live tokens (revoke).
+  cards (category chosen in `WalletCardSheet`, PATCH on "Guardar"; "Eliminar tarjeta" asks with
+  `useConfirm` and DELETEs it — its movements stay, and the shortcut re-registers it as "Nueva"
+  if it's used again) and live tokens (revoke).
   `source: 'Shortcut'` shows as "[Apple] iPhone" in Movimientos; in Por revisar it gets the
   Apple badge, the card name and time, the `.sug` suggestion and "Recordar para …"
   (`rememberMerchant` in the PATCH).

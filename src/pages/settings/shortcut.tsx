@@ -50,6 +50,7 @@ export default function ShortcutSettingsPage() {
   const [revokingId, setRevokingId] = useState<number | null>(null)
   const [openCardId, setOpenCardId] = useState<number | null>(null)
   const [isSavingCard, setIsSavingCard] = useState(false)
+  const [isDeletingCard, setIsDeletingCard] = useState(false)
   const openCard = cards.find(card => card.id === openCardId) ?? null
 
   const last = status?.lastTransaction ?? null
@@ -101,6 +102,32 @@ export default function ShortcutSettingsPage() {
       else showError(error)
     } finally {
       setIsSavingCard(false)
+    }
+  }
+
+  const onDeleteCard = async (card: WalletCard) => {
+    if (
+      !(await confirm({
+        title: t('shortcut.cards.confirmDelete', { name: card.name }),
+        description: t('shortcut.cards.confirmDeleteDescription'),
+        confirmLabel: t('shortcut.cards.delete'),
+        destructive: true
+      }))
+    )
+      return
+    setIsDeletingCard(true)
+    try {
+      await request(
+        `/proxy/delete-wallet-card?id=${card.id}`,
+        HttpMethod.DELETE
+      )
+      await mutateCards()
+      setOpenCardId(null)
+      toast({ title: t('shortcut.cards.deletedToast'), status: 'success' })
+    } catch (error) {
+      showError(error)
+    } finally {
+      setIsDeletingCard(false)
     }
   }
 
@@ -168,8 +195,10 @@ export default function ShortcutSettingsPage() {
       <WalletCardSheet
         card={openCard}
         isSaving={isSavingCard}
+        isDeleting={isDeletingCard}
         onClose={() => setOpenCardId(null)}
         onSave={onSaveCard}
+        onDelete={onDeleteCard}
       />
     </SettingsLayout>
   )
