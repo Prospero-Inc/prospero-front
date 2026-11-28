@@ -125,6 +125,21 @@
       "toClassify": "Por clasificar",
       "noRecent": "Todavía no registraste gastos en este período.",
       "greeting": "Hola, {{name}}"
+    },
+    "connections": {
+      "title": "Conexiones",
+      "gmail": "Gmail",
+      "shortcut": "Atajo de iPhone",
+      "synced": "Sincronizado {{when}}",
+      "connected": "Conectado",
+      "disconnected": "Desconectado",
+      "disconnectedSince": "Desconectado · desde {{when}}",
+      "lastExpense": "Último gasto {{when}}",
+      "ok": "Funcionando",
+      "down": "Desconectado",
+      "lostTitle": "Gmail se desconectó",
+      "lostHint": "Los avisos de tus bancos no están entrando",
+      "reconnect": "Reconectar"
     }
   },
   "categoryBudget": {

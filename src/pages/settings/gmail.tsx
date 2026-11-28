@@ -18,6 +18,7 @@ import {
 } from '@/components/settings/useSettingsRequest'
 import { useConfirm } from '@/components/ui/ConfirmSheet'
 import { HttpMethod } from '@/enums'
+import { needsGmailReconnect } from '@/lib/gmailConnection'
 import { HttpError } from '@/lib/http'
 import { useApi, useRevalidateApi } from '@/lib/useApi'
 import type {
@@ -282,8 +283,7 @@ export default function GmailSettingsPage() {
   }
 
   const isConnected = connection?.connected ?? false
-  const needsReconnect =
-    connection?.status === 'Expired' || connection?.status === 'Revoked'
+  const needsReconnect = needsGmailReconnect(connection)
   const lastSync = connection?.lastSyncAt
     ? new Intl.DateTimeFormat(router.locale, {
         dateStyle: 'medium',
