@@ -120,20 +120,23 @@ const ALERT_TONES: Record<
   }
 }
 
-/** design .alert (pending) / .alert.err (danger). */
-const AlertCard = ({
+/** design .alert (pending) / .alert.err (danger); the action is a link
+ * (`href`) or a button (`onClick`). */
+export const AlertCard = ({
   tone,
   icon,
   title,
   hint,
   href,
+  onClick,
   action
 }: {
   tone: AlertTone
   icon: ReactNode
   title: string
   hint: string
-  href: string
+  href?: string
+  onClick?: () => void
   action: string
 }) => {
   const colors = ALERT_TONES[tone]
@@ -167,8 +170,7 @@ const AlertCard = ({
         </Text>
       </Box>
       <Button
-        as={NextLink}
-        href={href}
+        {...(href ? { as: NextLink, href } : { onClick })}
         ml="auto"
         flex="none"
         h="40px"

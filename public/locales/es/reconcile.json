@@ -1,0 +1,91 @@
+{
+  "title": "Cuadrar con el banco",
+  "lede": "Esto compara cada cuenta con su bolsa. El 'Te quedan' de Inicio suma las tres bolsas.",
+  "bolsa": {
+    "necesidad": {
+      "name": "BAC · Necesidades",
+      "account": "BAC"
+    },
+    "deseo": {
+      "name": "Agrícola · Deseos",
+      "account": "Agrícola"
+    }
+  },
+  "askFirst": "Escribí el saldo disponible de {{account}} hoy",
+  "available": "Disponible hoy",
+  "amountLabel": "Saldo disponible de {{account}}",
+  "invalidAmount": "Escribí un monto válido, por ejemplo 155.00",
+  "onlyOne": "Podés cargar solo una bolsa; la otra la cuadrás cuando quieras.",
+  "eq": {
+    "base": "Base {{date}}",
+    "budgeted": "+ Pagos",
+    "spent": "− Gastos",
+    "expected": "= Esperado"
+  },
+  "expected": "Esperado",
+  "split": {
+    "current": "de esta quincena",
+    "before": "de antes"
+  },
+  "pill": {
+    "ok": "Cuadra ✓",
+    "less": "Tenés {{amount}} menos",
+    "more": "Tenés {{amount}} más"
+  },
+  "savingsHelp": "¿Usaste ahorros? Registralos como ingreso Extra con destino a esta bolsa.",
+  "wrongBag": "Probablemente un gasto está en la bolsa equivocada o moviste plata entre cuentas",
+  "registerExpense": "Registrar como gasto",
+  "hint": {
+    "unpaidFixed": "{{name}}, {{amount}}, sin marcar",
+    "mark": "Marcar",
+    "extraIncome_one": "{{count}} ingreso Extra, {{amount}}, sumado a esta cuenta",
+    "extraIncome_other": "{{count}} ingresos Extra, {{amount}}, sumados a esta cuenta",
+    "sameDay_one": "{{count}} gasto con fecha del último cuadre, {{amount}}, quedó fuera",
+    "sameDay_other": "{{count}} gastos con fecha del último cuadre, {{amount}}, quedaron fuera"
+  },
+  "alert": {
+    "gmailTitle": "Gmail se desconectó",
+    "gmailHint": "Los gastos de BAC no están entrando",
+    "gmailAction": "Reconectar",
+    "pendingTitle_one": "{{count}} movimiento por revisar",
+    "pendingTitle_other": "{{count}} movimientos por revisar",
+    "pendingHint": "Sin confirmar, no cuentan en ninguna bolsa",
+    "pendingAction": "Revisar",
+    "unconvertedTitle_one": "{{count}} aviso del banco sin registrar",
+    "unconvertedTitle_other": "{{count}} avisos del banco sin registrar",
+    "unconvertedHint": "No se convirtieron en gasto",
+    "unconvertedAction": "Registrar",
+    "duplicatesTitle_one": "{{count}} posible duplicado",
+    "duplicatesTitle_other": "{{count}} posibles duplicados",
+    "duplicatesHint": "Si eran compras distintas, faltan",
+    "duplicatesAction": "Revisar"
+  },
+  "save": {
+    "first": "Guardar como punto de partida",
+    "adjust": "Ajustar y guardar"
+  },
+  "confirm": {
+    "title": "¿Ajustar y guardar?",
+    "description": "El saldo real pasa a ser el nuevo punto de partida; las diferencias quedan en el historial.",
+    "difference": "{{amount}} de diferencia",
+    "startingPoint": "Punto de partida",
+    "gmailWarn": "Gmail está desconectado, así que pueden faltar gastos de BAC. Si ajustás ahora, esa diferencia queda guardada."
+  },
+  "history": {
+    "title": "Historial",
+    "ok": "Cuadró ✓",
+    "less": "{{amount}} menos",
+    "more": "{{amount}} más",
+    "start": "Punto de partida",
+    "deleteLabel": "Borrar el cuadre de {{name}} del {{date}}",
+    "confirmTitle": "¿Borrar este cuadre?",
+    "confirmDescription": "Si era el último de esa bolsa, el punto de partida vuelve al anterior.",
+    "confirmLabel": "Borrar"
+  },
+  "toast": {
+    "saved": "Cuadre guardado",
+    "deleted": "Cuadre borrado",
+    "error": "No se pudo guardar"
+  },
+  "loadWhat": "el cuadre"
+}

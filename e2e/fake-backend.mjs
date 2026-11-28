@@ -66,16 +66,133 @@ const taggedTokens = tag => ({
   accessTokenExpiresIn: tag.startsWith('expiring') ? 330 : 368,
   refreshToken: `fake-refresh-${tag}-${Date.now()}`
 })
+// Cuadrar con el banco: logging in as `reconcile-<scenario>[.<id>]@…` picks
+// what GET /reconciliation answers for that session (default: never
+// reconciled); the optional id lets each test find its own requests.
+const RECONCILE_TAG = /^reconcile-(none|one|both)(\.[\w-]+)?$/
+const reconcileTokens = tag => ({
+  ...tokens(),
+  accessToken: `fake-access-token-${tag}`,
+  refreshToken: `fake-refresh-${tag}-${Date.now()}`
+})
 const loginTokens = body => {
   const tag = String(body?.email ?? '').split('@')[0]
+  if (RECONCILE_TAG.test(tag)) return reconcileTokens(tag)
   return TAGGED.test(tag) ? taggedTokens(tag) : tokens()
 }
 const refreshTokens = body => {
   const tag = /^fake-refresh-(.+)-\d+$/.exec(body?.refreshToken ?? '')?.[1]
+  if (tag && RECONCILE_TAG.test(tag)) return reconcileTokens(tag)
   return tag && TAGGED.test(tag)
     ? { ...tokens(), accessToken: `fake-access-token-renewed-${tag}` }
     : tokens()
 }
+
+// GET /reconciliation fixtures (docs/diseno-mobile.html 22: BAC expects
+// $247.85, Agrícola $173.40 from a 13 nov base).
+const checkpoint = (
+  id,
+  category,
+  balance,
+  expectedBalance,
+  countedThrough
+) => ({
+  id,
+  category,
+  balance,
+  expectedBalance,
+  difference:
+    expectedBalance === null
+      ? null
+      : Math.round((balance - expectedBalance) * 100) / 100,
+  countedThrough,
+  createdAt: countedThrough
+})
+const noBase = category => ({
+  category,
+  base: null,
+  sinceBase: null,
+  currentPeriodRemaining: 0
+})
+const bacBase = checkpoint(
+  11,
+  'Necesidad',
+  120,
+  120,
+  '2026-11-13T18:08:00.000Z'
+)
+const agricolaBase = checkpoint(
+  12,
+  'Deseo',
+  85,
+  89.2,
+  '2026-11-13T18:10:00.000Z'
+)
+const bacBolsa = {
+  category: 'Necesidad',
+  base: bacBase,
+  sinceBase: { budgeted: 493.83, spent: 365.98, expectedBalance: 247.85 },
+  currentPeriodRemaining: 210.5
+}
+const agricolaBolsa = {
+  category: 'Deseo',
+  base: agricolaBase,
+  sinceBase: { budgeted: 390, spent: 301.6, expectedBalance: 173.4 },
+  currentPeriodRemaining: 140.1
+}
+const netflixHint = {
+  kind: 'unpaidFixedExpenses',
+  category: 'Deseo',
+  count: 1,
+  total: 11.99,
+  items: [
+    {
+      id: 5,
+      name: 'Netflix',
+      amount: 11.99,
+      occurrenceDate: '2026-11-20T00:00:00.000Z'
+    }
+  ]
+}
+const reconciliation = {
+  none: {
+    now: '2026-11-27T15:06:00.000Z',
+    bolsas: { necesidad: noBase('Necesidad'), deseo: noBase('Deseo') },
+    hints: [],
+    history: []
+  },
+  one: {
+    now: '2026-11-27T15:06:00.000Z',
+    bolsas: { necesidad: noBase('Necesidad'), deseo: agricolaBolsa },
+    hints: [{ kind: 'pendingReview', count: 2, total: 31.5 }, netflixHint],
+    history: [
+      agricolaBase,
+      checkpoint(2, 'Deseo', 62.3, null, '2026-10-30T19:45:00.000Z')
+    ]
+  },
+  both: {
+    now: '2026-11-27T15:06:00.000Z',
+    bolsas: { necesidad: bacBolsa, deseo: agricolaBolsa },
+    hints: [
+      {
+        kind: 'gmailDisconnected',
+        status: 'Expired',
+        lastSyncAt: '2026-11-26T21:05:00.000Z'
+      },
+      netflixHint
+    ],
+    history: [
+      agricolaBase,
+      bacBase,
+      checkpoint(2, 'Deseo', 62.3, null, '2026-10-30T19:45:00.000Z'),
+      checkpoint(1, 'Necesidad', 98, null, '2026-10-30T19:44:00.000Z')
+    ]
+  }
+}
+const reconcileScenario = authorization =>
+  /^Bearer fake-access-token-reconcile-(none|one|both)(\.[\w-]+)?$/.exec(
+    authorization ?? ''
+  )?.[1] ?? 'none'
 const isDeadToken = authorization => {
   const match = /^Bearer fake-access-token-dying\..+-(\d+)$/.exec(
     authorization ?? ''
@@ -281,6 +398,42 @@ createServer(async (req, res) => {
   const body = await readBody(req)
   const query = Object.fromEntries(new URL(req.url, 'http://x').searchParams)
   requests.push({ method: req.method, path, query, body, headers: req.headers })
+
+  if (req.method === 'GET' && path === '/api/reconciliation') {
+    res.statusCode = 200
+    return res.end(
+      JSON.stringify(
+        reconciliation[reconcileScenario(req.headers.authorization)]
+      )
+    )
+  }
+  if (req.method === 'POST' && path === '/api/reconciliation/checkpoints') {
+    const { bolsas } =
+      reconciliation[reconcileScenario(req.headers.authorization)]
+    const now = '2026-11-27T21:06:00.000Z'
+    const created = ['necesidad', 'deseo']
+      .filter(key => typeof body?.[key] === 'number')
+      .map((key, index) =>
+        checkpoint(
+          100 + index,
+          bolsas[key].category,
+          body[key],
+          bolsas[key].sinceBase?.expectedBalance ?? null,
+          now
+        )
+      )
+    res.statusCode = created.length ? 201 : 400
+    return res.end(
+      JSON.stringify(created.length ? created : { message: 'Empty' })
+    )
+  }
+  if (
+    req.method === 'DELETE' &&
+    /^\/api\/reconciliation\/checkpoints\/\d+$/.test(path)
+  ) {
+    res.statusCode = 204
+    return res.end()
+  }
 
   if (isDeadToken(req.headers.authorization)) {
     res.statusCode = 401

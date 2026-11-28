@@ -48,6 +48,9 @@ export type EditableMovement =
 export interface QuickAddPreset {
   kind: Kind
   incomeType?: IncomeType
+  /** Filled in already (e.g. "Registrar como gasto" when cuadrando). */
+  amount?: number
+  category?: BudgetCategory
 }
 
 /** Which period an expense counts in: by its date, or forced. */
@@ -179,6 +182,8 @@ export const QuickAddSheet = ({
     if (!isOpen || movement || !preset) return
     setKind(preset.kind)
     if (preset.incomeType) setIncomeType(preset.incomeType)
+    if (preset.amount !== undefined) setAmountInput(amountText(preset.amount))
+    if (preset.category) setCategory(preset.category)
   }, [isOpen, movement, preset])
 
   // Opened on a movement: start from what it has now.
@@ -309,7 +314,13 @@ export const QuickAddSheet = ({
   }
 
   const refresh = () =>
-    revalidateApi('periods', 'transactions', 'salary', 'review-queue')
+    revalidateApi(
+      'periods',
+      'transactions',
+      'salary',
+      'review-queue',
+      'reconciliation'
+    )
 
   const save = async () => {
     if (amount === null || !hasChoice) return

@@ -85,6 +85,12 @@ export const semanticTokens = {
     // Atajo de iPhone: the Shortcuts path in step 3 (design .mini-steps).
     'miniSteps.bg': { default: '#F7F7FB', _dark: '#24243A' },
 
+    // Cuadrar con el banco (design 22 .bz-pill / .bz-d): "Cuadra ✓" green,
+    // "menos" red (danger.*), "más" orange.
+    'reconcile.okBg': { default: '#E6F8F1', _dark: '#12372E' },
+    'reconcile.okText': { default: '#0A7D59', _dark: '#5FE0B5' },
+    'reconcile.moreText': { default: '#C2410C', _dark: '#FFB27A' },
+
     // Fills (bars, dots, icons) and their AA text variants.
     'money.income': { default: '#12B886', _dark: '#38D9A9' },
     'money.incomeText': { default: '#0A7D59', _dark: '#63E6BE' },

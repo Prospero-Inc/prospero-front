@@ -81,13 +81,15 @@ export const CategoryTiles = ({
   </Flex>
 )
 
-/** .amount-in: "$" and a 52 px amount with a decimal keyboard. */
+/** .amount-in: "$" and a 52 px amount with a decimal keyboard. `compact`
+ * is the 34 px boxed one of "Cuadrar con el banco" (.bz .amount-in). */
 export const AmountField = ({
   value,
   onChange,
   label,
   error,
-  inputRef
+  inputRef,
+  compact = false
 }: {
   value: string
   onChange: (_value: string) => void
@@ -95,15 +97,23 @@ export const AmountField = ({
   /** Shown under the amount when what's typed isn't a valid amount. */
   error?: string | null
   inputRef?: RefObject<HTMLInputElement>
+  compact?: boolean
 }) => (
   <>
     <Flex
       as="label"
       justify="center"
       align="baseline"
-      pt="16px"
-      pb="10px"
-      fontSize="52px"
+      pt={compact ? '4px' : '16px'}
+      pb={compact ? '4px' : '10px'}
+      fontSize={compact ? '34px' : '52px'}
+      {...(compact && {
+        bg: 'bg.canvas',
+        borderRadius: '14px',
+        _focusWithin: {
+          boxShadow: 'inset 0 0 0 2px var(--chakra-colors-brand-solid)'
+        }
+      })}
       fontWeight="bold"
       letterSpacing="-0.02em"
       lineHeight="1.1"
@@ -126,7 +136,7 @@ export const AmountField = ({
         placeholder="0.00"
         variant="unstyled"
         textAlign="left"
-        fontSize="52px"
+        fontSize={compact ? '34px' : '52px'}
         fontWeight="bold"
         h="auto"
         w={`${Math.max(value.length, 4) + 0.5}ch`}

@@ -18,6 +18,10 @@ export interface ConfirmOptions {
   confirmLabel?: string
   /** Red confirm button, for deletes and other irreversible actions. */
   destructive?: boolean
+  /** Icon above the title when it isn't a delete (design .big-ill). */
+  hero?: ReactNode
+  /** Extra content under the description (e.g. what will be saved). */
+  details?: ReactNode
 }
 
 type Confirm = (_options: ConfirmOptions) => Promise<boolean>
@@ -74,7 +78,9 @@ export const ConfirmProvider = ({ children }: { children: ReactNode }) => {
             >
               <TrashIcon boxSize="28px" />
             </Flex>
-          ) : undefined
+          ) : (
+            options?.hero
+          )
         }
         footer={
           <Stack spacing="10px" w="full">
@@ -108,6 +114,7 @@ export const ConfirmProvider = ({ children }: { children: ReactNode }) => {
             {options.description}
           </Text>
         )}
+        {options?.details}
       </BottomSheet>
     </ConfirmContext.Provider>
   )
