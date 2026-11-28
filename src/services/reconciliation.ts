@@ -104,7 +104,8 @@ const deleteBalanceCheckpoint = async (
   const { lang, authorization, id } = params as Params & { id: string }
   return await externalApiService.request({
     method: HttpMethod.DELETE,
-    endPoint: `/reconciliation/checkpoints/${encodeURIComponent(id)}`,
+    // Number(): a non-numeric id becomes NaN (backend 400), never a path segment like "..".
+    endPoint: `/reconciliation/checkpoints/${Number(id)}`,
     headers: {
       'x-lang': `${lang}`,
       Authorization: authorization

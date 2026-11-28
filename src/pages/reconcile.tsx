@@ -13,6 +13,7 @@ import { SettingsLayout } from '@/components/settings/SettingsLayout'
 import { LoadError } from '@/components/states/LoadError'
 import { useConfirm } from '@/components/ui/ConfirmSheet'
 import { HttpMethod } from '@/enums'
+import { useIsOnline } from '@/hooks/useIsOnline'
 import { formatMoney } from '@/lib/formatMoney'
 import { localApiService } from '@/lib/localApiService'
 import { useApi, useUpdateApiCache } from '@/lib/useApi'
@@ -53,6 +54,7 @@ export default function ReconcilePage() {
   const toast = useToast()
   const confirm = useConfirm()
   const openQuickAdd = useOpenQuickAdd()
+  const isOnline = useIsOnline()
   const updateApiCache = useUpdateApiCache()
   const { data: session } = useSession()
   const { data, error, mutate, isValidating } =
@@ -87,7 +89,11 @@ export default function ReconcilePage() {
     ? toSave.some(key => data?.bolsas[key].base)
     : hasAnyBase
   const canSave =
-    toSave.length > 0 && !BOLSAS.some(isInvalid) && !isSaving && !!data
+    toSave.length > 0 &&
+    !BOLSAS.some(isInvalid) &&
+    !isSaving &&
+    !!data &&
+    isOnline
   const gmailHint = data?.hints.find(hint => hint.kind === 'gmailDisconnected')
 
   const showError = (cause: unknown) =>
