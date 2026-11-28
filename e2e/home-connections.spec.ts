@@ -28,7 +28,15 @@ const gmail = (
   notifyIncomeEnabled: true
 })
 
-const shortcut = {
+const shortcut: {
+  lastTransaction: {
+    id: number
+    description: string | null
+    amount: number
+    date: string
+    createdAt: string
+  } | null
+} = {
   lastTransaction: {
     id: 90,
     description: 'Puma',
@@ -55,7 +63,7 @@ test.describe('pure logic', () => {
       { kind: 'gmail', isOk: false, lastSyncAt: '2026-11-26T21:05:00.000Z' },
       {
         kind: 'shortcut',
-        receivedAt: shortcut.lastTransaction.createdAt,
+        receivedAt: shortcut.lastTransaction!.createdAt,
         description: 'Puma',
         amount: 25
       }
@@ -63,6 +71,16 @@ test.describe('pure logic', () => {
     expect(connectionRows(gmail('Expired', null), undefined)[0]).toMatchObject({
       isOk: false
     })
+    expect(
+      connectionRows(gmail('Disconnected', null), shortcut).map(r => r.kind)
+    ).toEqual(['shortcut'])
+    expect(
+      connectionRows(undefined, {
+        lastTransaction: { ...shortcut.lastTransaction!, description: null }
+      })
+    ).toEqual([
+      expect.objectContaining({ kind: 'shortcut', description: null })
+    ])
   })
 
   test('"since": local day and time', () => {
@@ -77,6 +95,9 @@ test.describe('pure logic', () => {
     )
     expect(spaces(formatDayAndTime(at(20, 15, 5), 'es', now))).toBe(
       '20 nov, 3:05 p. m.'
+    )
+    expect(spaces(formatDayAndTime(at(25, 8, 0), 'es', now))).toBe(
+      '25 nov, 8:00 a. m.'
     )
     expect(spaces(formatDayAndTime(at(26, 15, 5), 'en', now))).toBe(
       'yesterday, 3:05 PM'
@@ -106,11 +127,13 @@ const openHome = async (
   {
     gmailStatus,
     shortcutStatus = shortcut,
-    pending = 0
+    pending = 0,
+    income = 650
   }: {
     gmailStatus: ReturnType<typeof gmail> | 'error'
-    shortcutStatus?: typeof shortcut | { lastTransaction: null }
+    shortcutStatus?: typeof shortcut | 'error'
     pending?: number
+    income?: number
   }
 ) => {
   await page.route('**/api/proxy/read/periods/current*', route =>
@@ -120,7 +143,7 @@ const openHome = async (
         startDate: '2026-11-16',
         endDate: null,
         isOpen: true,
-        income: 650,
+        income,
         totalSpent: 412.35,
         balance: 237.65,
         budget: {
@@ -141,7 +164,9 @@ const openHome = async (
       : route.fulfill({ json: gmailStatus })
   )
   await page.route('**/api/proxy/read/shortcuts/status*', route =>
-    route.fulfill({ json: shortcutStatus })
+    shortcutStatus === 'error'
+      ? route.fulfill({ status: 500, json: { message: 'boom' } })
+      : route.fulfill({ json: shortcutStatus })
   )
   await page.route('**/api/proxy/read/review-queue/summary*', route =>
     route.fulfill({
@@ -151,7 +176,8 @@ const openHome = async (
   await login(page)
   await page.clock.setFixedTime(NOW)
   await page.goto('/dashboard')
-  await expect(page.getByText('$237.65')).toBeVisible()
+  if (income > 0) await expect(page.getByText('$237.65')).toBeVisible()
+  else await expect(page.getByText('Tu primer período')).toBeVisible()
 }
 
 const connections = (page: Page) =>
@@ -247,4 +273,51 @@ test('a failed source just drops its row', async ({ page }) => {
     page.getByRole('link', { name: /^Atajo de iPhone/ })
   ).toBeVisible()
   await expect(page.getByRole('button', { name: 'Reintentar' })).toHaveCount(0)
+})
+
+test('connected but never synced: just "Conectado"', async ({ page }) => {
+  await openHome(page, { gmailStatus: gmail('Connected', null) })
+
+  await expect(page.getByRole('link', { name: /^Gmail/ })).toHaveText(
+    /Conectado$/
+  )
+})
+
+test('shortcut expense without description shows only the amount', async ({
+  page
+}) => {
+  await openHome(page, {
+    gmailStatus: 'error',
+    shortcutStatus: {
+      lastTransaction: { ...shortcut.lastTransaction!, description: null }
+    }
+  })
+
+  const row = page.getByRole('link', { name: /^Atajo de iPhone/ })
+  await expect(row).toContainText('Último gasto hace 2 h · $25.00')
+  await expect(row).not.toContainText('null')
+})
+
+test('a failed shortcut fetch drops only its row', async ({ page }) => {
+  await openHome(page, {
+    gmailStatus: gmail('Connected', minutesAgo(40)),
+    shortcutStatus: 'error'
+  })
+
+  await expect(page.getByRole('link', { name: /^Gmail/ })).toBeVisible()
+  await expect(
+    page.getByRole('link', { name: /^Atajo de iPhone/ })
+  ).toHaveCount(0)
+})
+
+test('empty Inicio with Gmail revoked: the alert yes, the card no', async ({
+  page
+}) => {
+  await openHome(page, {
+    gmailStatus: gmail('Revoked', minutesAgo(60)),
+    income: 0
+  })
+
+  await expect(page.getByText('Gmail se desconectó')).toBeVisible()
+  await expect(connections(page)).toHaveCount(0)
 })
