@@ -53,6 +53,30 @@ test.describe('pure logic', () => {
     expect(parseBalance('-5')).toBeNull()
     expect(parseBalance('10000001')).toBeNull()
   })
+
+  test('typed balance, edge cases', () => {
+    expect(parseBalance('  ')).toBeNull()
+    expect(parseBalance(' 1 234,50 ')).toBe(1234.5)
+    expect(parseBalance('1.234,50')).toBe(1234.5)
+    expect(parseBalance('0,5')).toBe(0.5)
+    expect(parseBalance('0,0')).toBe(0)
+    expect(parseBalance('00')).toBe(0)
+    expect(parseBalance('0.001')).toBeNull()
+    expect(parseBalance('-0')).toBeNull()
+    expect(parseBalance('-0.50')).toBeNull()
+    expect(parseBalance('abc')).toBeNull()
+    expect(parseBalance('$12')).toBeNull()
+    expect(parseBalance('10000000')).toBe(10_000_000)
+    expect(parseBalance('10000000.01')).toBeNull()
+  })
+
+  test('opposite differences, exact one-cent edge both ways', () => {
+    expect(areOpposite(-1200, 1199)).toBe(true)
+    expect(areOpposite(-1200, 1198)).toBe(false)
+    expect(areOpposite(1, -2)).toBe(true)
+    expect(areOpposite(1, -3)).toBe(false)
+    expect(areOpposite(1, 0)).toBe(false)
+  })
 })
 
 const login = async (page: Page, scenario: 'none' | 'one' | 'both') => {
@@ -361,4 +385,59 @@ test('F · the new row in Más, and dark mode', async ({ page }) => {
     page.getByRole('dialog', { name: '¿Ajustar y guardar?' })
   ).toBeVisible()
   await shot(page, 'G2-oscuro-hoja')
+})
+
+test('a $0 balance is valid and is sent as 0', async ({ page }) => {
+  const authorization = await login(page, 'none')
+  await page.goto('/reconcile')
+  const button = save(page, 'Guardar como punto de partida')
+  await page.getByLabel('Saldo disponible de BAC').fill('0')
+  await expect(page.getByText('Escribí un monto válido')).toHaveCount(0)
+  await expect(button).toBeEnabled()
+  await button.click()
+  await expect(page.getByText('Cuadre guardado')).toBeVisible()
+  const post = await lastRequest(
+    page,
+    authorization,
+    'POST',
+    /^\/api\/reconciliation\/checkpoints$/
+  )
+  expect(post?.body).toEqual({ necesidad: 0 })
+})
+
+test('only the bolsa with a balance is sent; clearing it disables save', async ({
+  page
+}) => {
+  const authorization = await login(page, 'none')
+  await page.goto('/reconcile')
+  const button = save(page, 'Guardar como punto de partida')
+  const field = page.getByLabel('Saldo disponible de Agrícola')
+  await field.fill('50')
+  await field.fill('')
+  await expect(button).toBeDisabled()
+  await field.fill('50')
+  await button.click()
+  await expect(page.getByText('Cuadre guardado')).toBeVisible()
+  const post = await lastRequest(
+    page,
+    authorization,
+    'POST',
+    /^\/api\/reconciliation\/checkpoints$/
+  )
+  expect(post?.body).toEqual({ deseo: 50 })
+})
+
+test('offline: saving is disabled until the connection is back', async ({
+  page,
+  context
+}) => {
+  await login(page, 'none')
+  await page.goto('/reconcile')
+  await page.getByLabel('Saldo disponible de BAC').fill('98')
+  const button = save(page, 'Guardar como punto de partida')
+  await expect(button).toBeEnabled()
+  await context.setOffline(true)
+  await expect(button).toBeDisabled()
+  await context.setOffline(false)
+  await expect(button).toBeEnabled()
 })
