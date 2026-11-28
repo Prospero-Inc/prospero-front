@@ -267,7 +267,11 @@
       "question": "¿En qué categoría van sus gastos?",
       "sheetHelp": "Un comercio que ya conocemos siempre gana: si Pollo Campero es Deseo, sigue siendo Deseo con cualquier tarjeta.",
       "save": "Guardar",
-      "nameTaken": "Ya tenés otra tarjeta con ese nombre"
+      "nameTaken": "Ya tenés otra tarjeta con ese nombre",
+      "delete": "Eliminar tarjeta",
+      "confirmDelete": "¿Eliminar {{name}}?",
+      "confirmDeleteDescription": "Sus movimientos se quedan. Si la volvés a usar con el atajo, aparece otra vez como Nueva.",
+      "deletedToast": "Tarjeta eliminada"
     },
     "tokens": {
       "title": "Tokens",

@@ -244,6 +244,33 @@ test("a card's category is chosen in a sheet and saved with Guardar", async ({
   await expect.poll(patches).toContainEqual({ defaultCategory: 'Ahorro' })
 })
 
+test('deleting a card asks first', async ({ page }) => {
+  await page.goto('/settings/shortcut')
+  // Shared fake backend: count only that a new delete arrived.
+  const deletes = async () =>
+    (await requestsTo(page, 'DELETE', '/api/wallet-cards/1')).length
+  const before = await deletes()
+  const sent: string[] = []
+  page.on('request', request => {
+    if (request.url().includes('/api/proxy/delete-wallet-card'))
+      sent.push(request.url())
+  })
+
+  await page.getByRole('button', { name: /^BAC Visa/ }).click()
+  await page.getByRole('button', { name: 'Eliminar tarjeta' }).click()
+  let confirm = page.getByRole('dialog', { name: '¿Eliminar BAC Visa?' })
+  await expect(confirm).toContainText('Sus movimientos se quedan')
+  await confirm.getByRole('button', { name: 'Cancelar' }).click()
+  await expect(confirm).toBeHidden()
+  expect(sent).toEqual([])
+
+  await page.getByRole('button', { name: 'Eliminar tarjeta' }).click()
+  confirm = page.getByRole('dialog', { name: '¿Eliminar BAC Visa?' })
+  await confirm.getByRole('button', { name: 'Eliminar tarjeta' }).click()
+  await expect(page.getByText('Tarjeta eliminada')).toBeVisible()
+  await expect.poll(deletes).toBeGreaterThan(before)
+})
+
 const shortcutExpense = {
   id: 77,
   amount: 14.5,

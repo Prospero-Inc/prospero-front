@@ -57,4 +57,19 @@ const updateWalletCard = async (
   })
 }
 
-export { getWalletCards, updateWalletCard }
+const deleteWalletCard = async (
+  _data: unknown,
+  params: Params | unknown
+): Promise<unknown> => {
+  const { lang, authorization, id } = params as Params & { id: string }
+  return await externalApiService.request({
+    method: HttpMethod.DELETE,
+    endPoint: `/wallet-cards/${id}`,
+    headers: {
+      'x-lang': `${lang}`,
+      Authorization: authorization
+    }
+  })
+}
+
+export { deleteWalletCard, getWalletCards, updateWalletCard }

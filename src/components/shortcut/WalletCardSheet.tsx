@@ -1,5 +1,11 @@
 import { Help } from '@/components/design/settings'
-import { CartIcon, CupIcon, PiggyIcon, StoreIcon } from '@/components/icons/app'
+import {
+  CartIcon,
+  CupIcon,
+  PiggyIcon,
+  StoreIcon,
+  TrashIcon
+} from '@/components/icons/app'
 import { BottomSheet } from '@/components/ui/BottomSheet'
 import type { WalletCard } from '@/services/walletCards'
 import { Box, Button, Flex, Text } from '@chakra-ui/react'
@@ -43,8 +49,10 @@ const OPTIONS: {
 interface WalletCardSheetProps {
   card: WalletCard | null
   isSaving: boolean
+  isDeleting: boolean
   onClose: () => void
   onSave: (_card: WalletCard, _category: WalletCardCategory) => void
+  onDelete: (_card: WalletCard) => void
 }
 
 /** design 19 · "Categoría de una tarjeta": four .opt with a radio; saved
@@ -52,8 +60,10 @@ interface WalletCardSheetProps {
 export const WalletCardSheet = ({
   card,
   isSaving,
+  isDeleting,
   onClose,
-  onSave
+  onSave,
+  onDelete
 }: WalletCardSheetProps) => {
   const { t } = useTranslation('settings')
   const [choice, setChoice] = useState<WalletCardCategory>(null)
@@ -85,6 +95,7 @@ export const WalletCardSheet = ({
           size="cta"
           w="full"
           isLoading={isSaving}
+          isDisabled={isDeleting}
           onClick={() => card && onSave(card, choice)}
         >
           {t('shortcut.cards.save')}
@@ -151,6 +162,18 @@ export const WalletCardSheet = ({
       <Box mx="2px" mt="6px">
         <Help>{t('shortcut.cards.sheetHelp')}</Help>
       </Box>
+      <Button
+        variant="danger"
+        size="ctaSm"
+        w="full"
+        leftIcon={<TrashIcon boxSize="18px" />}
+        mt="12px"
+        isLoading={isDeleting}
+        isDisabled={isSaving}
+        onClick={() => card && onDelete(card)}
+      >
+        {t('shortcut.cards.delete')}
+      </Button>
     </BottomSheet>
   )
 }
