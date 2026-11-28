@@ -408,6 +408,7 @@ const PAGE_SKELETONS: Record<string, FC> = {
   '/settings/notifications': SettingsListSkeleton,
   '/settings/security': SettingsListSkeleton,
   '/settings/shortcut': SettingsListSkeleton,
+  '/reconcile': SettingsListSkeleton,
   '/settings/security/2fa': TwoFactorSetupSkeleton,
   '/goals': GoalsSkeleton,
   '/budget-calculator': BudgetCalculatorSkeleton
