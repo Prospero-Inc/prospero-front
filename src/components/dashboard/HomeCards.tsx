@@ -1,15 +1,22 @@
 import { movementIcon } from '@/components/design'
-import { MailIcon } from '@/components/icons/app'
+import {
+  AlertIcon,
+  AppleIcon,
+  ChevronRightIcon,
+  MailIcon
+} from '@/components/icons/app'
 import { formatMoney } from '@/lib/formatMoney'
+import { formatRelativeTime } from '@/lib/formatRelativeTime'
 import type { PeriodRecentTransaction, PeriodSummary } from '@/services/periods'
 import type { ReviewQueueSummary } from '@/services/reviewQueue'
 import type { BudgetCategory } from '@/services/transactions'
-import { Box, Button, Flex, Link, Text } from '@chakra-ui/react'
+import { Box, Button, Flex, Link, Stack, Text } from '@chakra-ui/react'
 import { useTranslation } from 'next-i18next'
 import NextLink from 'next/link'
 import { useRouter } from 'next/router'
 import type { ReactNode } from 'react'
 
+import { type ConnectionRow, formatDayAndTime } from './connections'
 import { formatPeriodRange, formatRelativeDay } from './periodText'
 
 // Inicio, as drawn in docs/diseno-mobile.html (01): hero with what's left,
@@ -93,6 +100,93 @@ export const HomeHero = ({ period }: { period: PeriodSummary }) => {
   )
 }
 
+type AlertTone = 'pending' | 'danger'
+
+const ALERT_TONES: Record<
+  AlertTone,
+  { bg: string; iconBg: string; icon: string; solid: string }
+> = {
+  pending: {
+    bg: 'status.pendingBg',
+    iconBg: 'alert.iconBg',
+    icon: 'status.pendingSolid',
+    solid: 'status.pendingSolid'
+  },
+  danger: {
+    bg: 'danger.bg',
+    iconBg: 'danger.iconBg',
+    icon: 'danger.text',
+    solid: 'danger.solid'
+  }
+}
+
+/** design .alert (pending) / .alert.err (danger). */
+const AlertCard = ({
+  tone,
+  icon,
+  title,
+  hint,
+  href,
+  action
+}: {
+  tone: AlertTone
+  icon: ReactNode
+  title: string
+  hint: string
+  href: string
+  action: string
+}) => {
+  const colors = ALERT_TONES[tone]
+  return (
+    <Flex
+      align="center"
+      gap="12px"
+      bg={colors.bg}
+      borderRadius="16px"
+      py="12px"
+      px="14px"
+    >
+      <Box
+        w="36px"
+        h="36px"
+        borderRadius="12px"
+        bg={colors.iconBg}
+        display="grid"
+        placeItems="center"
+        flex="none"
+        color={colors.icon}
+      >
+        {icon}
+      </Box>
+      <Box minW={0}>
+        <Text fontSize="14px" fontWeight={650} color="text.primary">
+          {title}
+        </Text>
+        <Text fontSize="12px" color="text.secondary" mt="1px">
+          {hint}
+        </Text>
+      </Box>
+      <Button
+        as={NextLink}
+        href={href}
+        ml="auto"
+        flex="none"
+        h="40px"
+        minH="40px"
+        px="14px"
+        borderRadius="12px"
+        bg={colors.solid}
+        color="white"
+        fontSize="13px"
+        fontWeight={650}
+        _hover={{ bg: colors.solid, opacity: 0.9 }}
+      >
+        {action}
+      </Button>
+    </Flex>
+  )
+}
+
 export const ReviewAlertCard = ({
   summary
 }: {
@@ -103,52 +197,29 @@ export const ReviewAlertCard = ({
   if (total === 0) return null
 
   return (
-    <Flex
-      align="center"
-      gap="12px"
-      bg="status.pendingBg"
-      borderRadius="16px"
-      py="12px"
-      px="14px"
-    >
-      <Box
-        w="36px"
-        h="36px"
-        borderRadius="12px"
-        bg="alert.iconBg"
-        display="grid"
-        placeItems="center"
-        flex="none"
-        color="status.pendingSolid"
-      >
-        <MailIcon boxSize="20px" />
-      </Box>
-      <Box minW={0}>
-        <Text fontSize="14px" fontWeight={650} color="text.primary">
-          {t('dashboard.home.toReview', { count: total })}
-        </Text>
-        <Text fontSize="12px" color="text.secondary" mt="1px">
-          {t('dashboard.home.fromGmail')}
-        </Text>
-      </Box>
-      <Button
-        as={NextLink}
-        href="/review"
-        ml="auto"
-        flex="none"
-        h="40px"
-        minH="40px"
-        px="14px"
-        borderRadius="12px"
-        bg="status.pendingSolid"
-        color="white"
-        fontSize="13px"
-        fontWeight={650}
-        _hover={{ bg: 'status.pendingSolid', opacity: 0.9 }}
-      >
-        {t('dashboard.home.review')}
-      </Button>
-    </Flex>
+    <AlertCard
+      tone="pending"
+      icon={<MailIcon boxSize="20px" aria-hidden />}
+      title={t('dashboard.home.toReview', { count: total })}
+      hint={t('dashboard.home.fromGmail')}
+      href="/review"
+      action={t('dashboard.home.review')}
+    />
+  )
+}
+
+/** design 21 B: Google invalidated the Gmail token. */
+export const GmailLostAlertCard = () => {
+  const { t } = useTranslation('common')
+  return (
+    <AlertCard
+      tone="danger"
+      icon={<AlertIcon boxSize="20px" aria-hidden />}
+      title={t('dashboard.connections.lostTitle')}
+      hint={t('dashboard.connections.lostHint')}
+      href="/settings/gmail"
+      action={t('dashboard.connections.reconnect')}
+    />
   )
 }
 
@@ -158,7 +229,7 @@ const Card = ({ children }: { children: ReactNode }) => (
   </Box>
 )
 
-const CardHeader = ({ title, aside }: { title: string; aside: ReactNode }) => (
+const CardHeader = ({ title, aside }: { title: string; aside?: ReactNode }) => (
   <Flex justify="space-between" align="baseline" mb="10px">
     <Text as="h2" fontSize="15px" fontWeight="bold" color="text.primary">
       {title}
@@ -338,5 +409,168 @@ export const RecentCard = ({
         </Text>
       )}
     </Card>
+  )
+}
+
+const ConnectionLink = ({
+  href,
+  icon,
+  title,
+  status,
+  isOk
+}: {
+  href: string
+  icon: ReactNode
+  title: string
+  status: string
+  isOk: boolean
+}) => {
+  const { t } = useTranslation('common')
+  return (
+    <Link
+      as={NextLink}
+      href={href}
+      display="flex"
+      alignItems="center"
+      gap="12px"
+      py="10px"
+      _hover={{ textDecoration: 'none' }}
+    >
+      {icon}
+      <Box flex={1} minW={0}>
+        <Text
+          fontSize="14px"
+          fontWeight="semibold"
+          color="text.primary"
+          noOfLines={1}
+        >
+          {title}
+        </Text>
+        <Text
+          fontSize="12px"
+          mt="2px"
+          color={isOk ? 'text.secondary' : 'danger.text'}
+          fontWeight={isOk ? undefined : 600}
+        >
+          {status}
+        </Text>
+      </Box>
+      <Box
+        role="img"
+        aria-label={t(
+          isOk ? 'dashboard.connections.ok' : 'dashboard.connections.down'
+        )}
+        w="10px"
+        h="10px"
+        borderRadius="full"
+        flex="none"
+        bg={isOk ? 'conn.ok' : 'conn.err'}
+        boxShadow={`0 0 0 4px var(--chakra-colors-conn-${
+          isOk ? 'okRing' : 'errRing'
+        })`}
+      />
+      <ChevronRightIcon
+        boxSize="18px"
+        color="icon.subtle"
+        flex="none"
+        aria-hidden
+      />
+    </Link>
+  )
+}
+
+const connectionIconBox = {
+  w: '40px',
+  h: '40px',
+  borderRadius: '13px',
+  display: 'grid',
+  placeItems: 'center',
+  flex: 'none'
+} as const
+
+/**
+ * design 21: Gmail and the iPhone Shortcut, each linking to its settings.
+ * Relative times use the browser's clock; the rows only exist once SWR has
+ * the data in the browser, so the server never renders them.
+ */
+export const ConnectionsCard = ({ rows }: { rows: ConnectionRow[] }) => {
+  const { t } = useTranslation('common')
+  const { locale = 'es' } = useRouter()
+  if (rows.length === 0) return null
+
+  return (
+    <Box bg="bg.surface" borderRadius="20px" p="16px" pb="6px">
+      <Text
+        as="h2"
+        fontSize="15px"
+        fontWeight="bold"
+        color="text.primary"
+        mb="2px"
+      >
+        {t('dashboard.connections.title')}
+      </Text>
+      <Stack
+        spacing={0}
+        divider={<Box borderTopWidth="1px" borderColor="border.subtle" />}
+      >
+        {rows.map(row =>
+          row.kind === 'gmail' ? (
+            <ConnectionLink
+              key="gmail"
+              href="/settings/gmail"
+              isOk={row.isOk}
+              title={t('dashboard.connections.gmail')}
+              status={
+                row.isOk
+                  ? row.lastSyncAt
+                    ? t('dashboard.connections.synced', {
+                        when: formatRelativeTime(row.lastSyncAt, locale, {
+                          style: 'short'
+                        })
+                      })
+                    : t('dashboard.connections.connected')
+                  : row.lastSyncAt
+                  ? t('dashboard.connections.disconnectedSince', {
+                      when: formatDayAndTime(row.lastSyncAt, locale)
+                    })
+                  : t('dashboard.connections.disconnected')
+              }
+              icon={
+                <Box
+                  {...connectionIconBox}
+                  bg={row.isOk ? 'brand.subtle' : 'danger.bg'}
+                  color={row.isOk ? 'brand.text' : 'danger.text'}
+                >
+                  <MailIcon boxSize="20px" aria-hidden />
+                </Box>
+              }
+            />
+          ) : (
+            <ConnectionLink
+              key="shortcut"
+              href="/settings/shortcut"
+              isOk
+              title={t('dashboard.connections.shortcut')}
+              status={[
+                t('dashboard.connections.lastExpense', {
+                  when: formatRelativeTime(row.receivedAt, locale, {
+                    style: 'short'
+                  })
+                }),
+                [row.description, money(row.amount, locale)]
+                  .filter(Boolean)
+                  .join(', ')
+              ].join(' · ')}
+              icon={
+                // The Apple tile is black in both themes, as in the design.
+                <Box {...connectionIconBox} bg="black" color="white">
+                  <AppleIcon boxSize="18px" aria-hidden />
+                </Box>
+              }
+            />
+          )
+        )}
+      </Stack>
+    </Box>
   )
 }

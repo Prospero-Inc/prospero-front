@@ -125,6 +125,21 @@
       "toClassify": "To classify",
       "noRecent": "No expenses logged this period yet.",
       "greeting": "Hi, {{name}}"
+    },
+    "connections": {
+      "title": "Connections",
+      "gmail": "Gmail",
+      "shortcut": "iPhone Shortcut",
+      "synced": "Synced {{when}}",
+      "connected": "Connected",
+      "disconnected": "Disconnected",
+      "disconnectedSince": "Disconnected · since {{when}}",
+      "lastExpense": "Last expense {{when}}",
+      "ok": "Working",
+      "down": "Disconnected",
+      "lostTitle": "Gmail disconnected",
+      "lostHint": "Your bank alerts aren't coming in",
+      "reconnect": "Reconnect"
     }
   },
   "categoryBudget": {
