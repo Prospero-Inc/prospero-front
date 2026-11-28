@@ -63,6 +63,23 @@ export const semanticTokens = {
     // option of .seg-2 cards.
     'brand.border': { default: '#C8C8FC', _dark: '#3A3A7A' },
     'danger.border': { default: '#F3C4C5', _dark: '#5A2A2E' },
+    // Errors that need an action (design .alert.err, .cat.err, .s.err): pink
+    // text on dark red in dark mode; the solid button keeps white on red.
+    'danger.bg': { default: '#FDECEC', _dark: '#3A1B1F' },
+    'danger.iconBg': { default: '#FFFFFF', _dark: '#2A1417' },
+    'danger.text': { default: '#C92A2D', _dark: '#FF8A8D' },
+    'danger.solid': { default: '#C92A2D', _dark: '#C92A2D' },
+    // Connection status dot and its halo (design .conn-st).
+    'conn.ok': { default: '#0A7D59', _dark: '#12B886' },
+    'conn.okRing': {
+      default: 'rgba(10,125,89,0.18)',
+      _dark: 'rgba(18,184,134,0.22)'
+    },
+    'conn.err': { default: '#C92A2D', _dark: '#FF6B6E' },
+    'conn.errRing': {
+      default: 'rgba(201,42,45,0.18)',
+      _dark: 'rgba(255,107,110,0.22)'
+    },
     // Unsupported-bank notice in "Agregar banco" (design .alert #FFF6E5).
     'notice.bg': { default: '#FFF6E5', _dark: '#3A2E14' },
     // Atajo de iPhone: the Shortcuts path in step 3 (design .mini-steps).
