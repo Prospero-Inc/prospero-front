@@ -72,6 +72,7 @@ test.describe('register', () => {
     await password.fill(STRONG)
     await page.getByRole('button', { name: 'Mostrar' }).click()
     await expect(password).toHaveAttribute('type', 'text')
+    await page.getByRole('checkbox', { name: /Acepto los/ }).check()
     await page.getByRole('button', { name: 'Crear cuenta' }).click()
 
     await expect
@@ -81,7 +82,8 @@ test.describe('register', () => {
           firstName: 'Ana',
           lastName: 'Martínez',
           email: 'ana.martinez@gmail.com',
-          usernName: 'anamtz'
+          usernName: 'anamtz',
+          acceptTerms: true
         }
       })
 
