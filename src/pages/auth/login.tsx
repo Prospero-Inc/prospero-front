@@ -1,5 +1,6 @@
+import { Brand } from '@/components/ui/Brand'
 import { LoginView } from '@/components/views/auth'
-import { Box, Image, Text } from '@chakra-ui/react'
+import { Box, Text } from '@chakra-ui/react'
 import { GetStaticProps } from 'next'
 import { useTranslation } from 'next-i18next'
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
@@ -38,14 +39,10 @@ const login = () => {
             bg="white"
             borderRadius="22px"
             p="5px"
+            pr="14px"
             mt="14px"
           >
-            <Image
-              src="/assets/authBrand.svg"
-              alt="Prospero"
-              w="130px"
-              display="block"
-            />
+            <Brand size={30} color="#5352ED" />
           </Box>
           <Text as="h1" fontSize="28px" fontWeight="bold" mt="26px">
             {t('login.welcome')}

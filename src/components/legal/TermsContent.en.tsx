@@ -7,7 +7,7 @@ export const TermsContentEn = () => (
   <>
     <ol>
       <li>
-        <b>What it is.</b> Prospero is a free personal tool to organize your
+        <b>What it is.</b> Alcanza is a free personal tool to organize your
         budget around your pay dates. By creating an account or using it you
         accept these terms and the{' '}
         <NextLink href="/privacidad">Privacy policy</NextLink>.
@@ -16,7 +16,7 @@ export const TermsContentEn = () => (
         <b>Not financial advice.</b> Calculations, percentages, expected
         balances and suggestions are for information only. They are not
         financial, accounting, legal or tax advice. Decisions about your money
-        are yours. Prospero is not a bank, doesn&apos;t move money and
+        are yours. Alcanza is not a bank, doesn&apos;t move money and
         doesn&apos;t connect to your accounts.
       </li>
       <li>
@@ -25,7 +25,7 @@ export const TermsContentEn = () => (
         bank&apos;s.
       </li>
       <li>
-        <b>&quot;As is&quot; service.</b> Prospero is provided{' '}
+        <b>&quot;As is&quot; service.</b> Alcanza is provided{' '}
         <b>as is and as available</b>, without warranties of any kind. It may
         fail, change, become unavailable or <b>stop working</b> at any time,
         with or without notice. If we shut it down, we&apos;ll try to let you
@@ -37,9 +37,9 @@ export const TermsContentEn = () => (
         verification. You can delete your account whenever you want.
       </li>
       <li>
-        <b>Acceptable use.</b> You may not use Prospero for anything illegal,
-        try to access other people&apos;s accounts or data, attack or overload
-        the service, automate access outside the intended features (such as the
+        <b>Acceptable use.</b> You may not use Alcanza for anything illegal, try
+        to access other people&apos;s accounts or data, attack or overload the
+        service, automate access outside the intended features (such as the
         Shortcut) or resell the service. We may suspend or delete accounts that
         break this.
       </li>
@@ -51,7 +51,7 @@ export const TermsContentEn = () => (
       </li>
       <li>
         <b>Third-party services.</b> Gmail, Apple Wallet and iPhone Shortcuts
-        have their own terms. Prospero is not responsible for them.
+        have their own terms. Alcanza is not responsible for them.
       </li>
       <li>
         <b>Changes.</b> We may update these terms; we&apos;ll ask you to accept

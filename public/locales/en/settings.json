@@ -120,7 +120,7 @@
     "consent": {
       "title": "Connect Gmail",
       "points": {
-        "readOnly": "Prospero asks Google for read-only access to your Gmail.",
+        "readOnly": "Alcanza asks Google for read-only access to your Gmail.",
         "senders": "We only look for emails from the bank senders you set up below. We don’t read or keep any other email.",
         "stored": "From each alert we keep the amount, date, merchant and sender; the rest of the email isn’t kept.",
         "encrypted": "Permissions are stored encrypted. You can disconnect whenever you want, here or from your Google account."
@@ -145,12 +145,12 @@
         "denied": "Blocked in this browser",
         "available": "Off for this device"
       },
-      "help": "We notify you even when Prospero is closed. Turn it on in each phone or computer where you want alerts.",
+      "help": "We notify you even when Alcanza is closed. Turn it on in each phone or computer where you want alerts.",
       "fix": {
-        "iosRequiresInstall": "On iPhone and iPad, Safari only allows notifications if you install Prospero: tap Share → \"Add to Home Screen\" and open the app from that icon.",
+        "iosRequiresInstall": "On iPhone and iPad, Safari only allows notifications if you install Alcanza: tap Share → \"Add to Home Screen\" and open the app from that icon.",
         "unsupported": "Try another browser, or install the app on your phone.",
         "noServiceWorker": "Reload the page and try again.",
-        "serverDisabled": "Push notifications aren't enabled in Prospero yet.",
+        "serverDisabled": "Push notifications aren't enabled in Alcanza yet.",
         "denied": "To turn them on, open the site settings in your browser (the icon next to the address), allow notifications and reload the page."
       },
       "errorTitle": "We couldn't change push notifications",
@@ -251,7 +251,7 @@
   },
   "shortcut": {
     "title": "iPhone Shortcut",
-    "intro": "Every time you pay by holding your iPhone or Watch near the reader, the expense is saved to Prospero on its own.",
+    "intro": "Every time you pay by holding your iPhone or Watch near the reader, the expense is saved to Alcanza on its own.",
     "help": "Works with iPhone and iOS 17 or later. Purchases with the physical card or online don't trigger it: those keep arriving through Gmail.",
     "steps": "Steps to set it up",
     "stepState": {

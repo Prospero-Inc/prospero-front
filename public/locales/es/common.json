@@ -54,7 +54,7 @@
   },
   "dashboard": {
     "pageTitle": "Inicio",
-    "pageDescription": "Página de inicio de Prospero",
+    "pageDescription": "Página de inicio de Alcanza",
     "daysElapsed": "{{count}} días transcurridos",
     "daysRemaining": "{{count}} días estimados restantes",
     "budgetTitle": "Presupuesto del período",
@@ -177,7 +177,7 @@
   "routeLoading": "Cargando…",
   "authPages": {
     "login": {
-      "title": "Iniciar sesión · Prospero",
+      "title": "Iniciar sesión · Alcanza",
       "description": "Entrá a tu presupuesto"
     }
   },
@@ -185,7 +185,7 @@
     "toggle": "Mostrar u ocultar la contraseña"
   },
   "swUpdate": {
-    "text": "Hay una nueva versión de Prospero.",
+    "text": "Hay una nueva versión de Alcanza.",
     "action": "Actualizar"
   },
   "confirmSheet": {
@@ -409,14 +409,14 @@
     "iphone": "iPhone"
   },
   "welcome": {
-    "pageTitle": "Primeros pasos · Prospero",
+    "pageTitle": "Primeros pasos · Alcanza",
     "step": "Paso {{step}} de {{total}}",
     "continue": "Continuar",
     "back": "Atrás",
     "error": "No pudimos guardar. Intentá de nuevo.",
     "frequency": {
       "title": "¿Cada cuánto te pagan?",
-      "hint": "Prospero arma tu presupuesto desde la fecha de cada pago, no desde el mes del calendario.",
+      "hint": "Alcanza arma tu presupuesto desde la fecha de cada pago, no desde el mes del calendario.",
       "Biweekly": "Cada quincena",
       "Monthly": "Una vez al mes",
       "BiweeklyHint": "Dos pagos al mes, aunque las fechas varíen",
@@ -521,7 +521,7 @@
       "lostIntro": "Si cambiaste o perdiste el celular, podés volver a vincular la app con la clave que guardaste al activar la verificación:",
       "lostStep1": "Instalá una app de autenticación (Google Authenticator, Microsoft Authenticator u otra).",
       "lostStep2": "Agregá una cuenta nueva y elegí ingresar la clave a mano.",
-      "lostStep3": "Pegá la clave: la app va a mostrar el mismo código de 6 dígitos que espera Prospero.",
+      "lostStep3": "Pegá la clave: la app va a mostrar el mismo código de 6 dígitos que espera Alcanza.",
       "lostNoKey": "Si no guardaste la clave, por ahora no hay forma de recuperar el acceso desde la app."
     },
     "forgot": {
@@ -559,13 +559,13 @@
   "states": {
     "retry": "Reintentar",
     "offline": {
-      "pageTitle": "Sin conexión · Prospero",
+      "pageTitle": "Sin conexión · Alcanza",
       "title": "Estás sin conexión",
-      "text": "Prospero necesita internet para mostrar tus datos. Por seguridad, no guardamos tus movimientos en el teléfono.",
+      "text": "Alcanza necesita internet para mostrar tus datos. Por seguridad, no guardamos tus movimientos en el teléfono.",
       "banner": "Sin conexión · los cambios no se pueden guardar"
     },
     "serverError": {
-      "pageTitle": "Algo salió mal · Prospero",
+      "pageTitle": "Algo salió mal · Alcanza",
       "title": "Algo salió mal de nuestro lado",
       "text": "Tus datos están a salvo. Probá de nuevo en un momento."
     },
@@ -610,7 +610,7 @@
     "accept": "Acepto los <terms>Términos de uso</terms> y la <privacy>Política de privacidad</privacy>.",
     "gate": {
       "title": "Antes de seguir",
-      "lead": "Actualizamos cómo cuidamos tus datos. Leé lo importante y aceptá para seguir usando Prospero.",
+      "lead": "Actualizamos cómo cuidamos tus datos. Leé lo importante y aceptá para seguir usando Alcanza.",
       "points": {
         "data": "Guardamos solo lo que hace falta para tu presupuesto. No vendemos tus datos.",
         "gmail": "Si conectás Gmail, solo leemos los avisos de tus bancos, sin poder escribir ni borrar.",

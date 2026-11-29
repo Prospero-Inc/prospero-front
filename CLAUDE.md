@@ -31,7 +31,7 @@ commits must follow Conventional Commits.
 
 ## Architecture
 
-Next.js 15 **Pages Router** (not App Router, React 18, Node 22) frontend for **Prospero**, a personal-finance /
+Next.js 15 **Pages Router** (not App Router, React 18, Node 22) frontend for **Alcanza** (formerly Prospero), a personal-finance /
 budgeting app that talks to `prospero-backend`. Chakra UI + Emotion for styling/theming
 (`src/themes`), `next-i18next` for i18n (`public/locales`, `next-i18next.config.js`).
 
@@ -126,7 +126,7 @@ Design `../docs/architecture/legal-y-eliminar-cuenta.md` (ADRs 0003/0004), scree
   ± steppers; `components/welcome/split.ts` `adjustSplit` keeps it at exactly 100 %, which the
   backend requires) → last payment (Payroll). Entered from the dashboard's empty state ("Configurar
   mi presupuesto"). iOS launch screens: `public/splash/*` + `apple-touch-startup-image` links in
-  `_document` (regenerate them if the icon or brand color changes).
+  `_document` (regenerate them if the icon or brand color changes — see Brand below).
 - **Dashboard:** `components/dashboard/HomeCards` (`HomeHero`: what's left this period,
   range · days left · per day, income/spent pills; `ReviewAlertCard`; `SplitCard`; `RecentCard`
   with the latest movement) — one card each, in the design's order.
@@ -326,6 +326,22 @@ iOS/iPadOS Safari only exposes push to the Home-Screen-installed app (iOS 16.4+)
 - `src/themes/fonts/` — Montserrat variable (OFL, the same latin file the design embeds, so
   550/650 weights render as designed), loaded with `next/font/local` in `themes/fonts.tsx`
   (not `next/font/google`: the build must not depend on reaching Google).
+
+### Brand
+
+The user-facing name is **Alcanza**; repos, package names, routes, storage keys and
+identifiers (`ProsperoLayout`, `prospero:*`) keep "Prospero" on purpose. The one visible
+exception is the iPhone shortcut's name, "Prospero · Guardar gasto" (locales `settings.shortcut`):
+it must match the published iCloud shortcut, so rename both together.
+- Master logo: `scripts/icon-source.svg` (512 px rounded square #5352ED, white 300° ring with a
+  dot in the gap). `node scripts/generate-icons.js` (sharp) regenerates `public/icons/*`
+  (maskable and apple-touch-icon = same glyph on a full-bleed square), `public/favicon.ico` and
+  `public/splash/*` (same sizes as `IOS_SPLASH` in `_document`).
+- In the app the logo is `components/ui/Brand` (inline glyph + "alcanza" wordmark,
+  Montserrat 700, -0.03em); `BrandGlyph` is the glyph alone.
+- `public/brand/email-logo.png` (400 px, shown at 200 px) is the backend emails' logo; regenerate
+  with `node scripts/generate-email-logo.mjs` inside the Playwright image (it needs Chromium to
+  render the repo's Montserrat). Public: the middleware skips any path with a dot.
 
 ### Related repo
 
