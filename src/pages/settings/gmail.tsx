@@ -3,12 +3,21 @@ import {
   Chevron,
   Group,
   Help,
+  IconBox,
   ListCard,
   StatusCardHeader,
   StatusPill,
   SwitchRow
 } from '@/components/design/settings'
-import { MailIcon, PlusIcon, SyncIcon } from '@/components/icons/app'
+import {
+  BankIcon,
+  ListIcon,
+  LockIcon,
+  MailIcon,
+  PlusIcon,
+  ShieldIcon,
+  SyncIcon
+} from '@/components/icons/app'
 import { AddBankSheet, BankSheet } from '@/components/settings/BankSheets'
 import { SettingsLayout } from '@/components/settings/SettingsLayout'
 import { settingsStaticProps } from '@/components/settings/settingsStaticProps'
@@ -16,6 +25,7 @@ import {
   useErrorToast,
   useSettingsRequest
 } from '@/components/settings/useSettingsRequest'
+import { BottomSheet } from '@/components/ui/BottomSheet'
 import { useConfirm } from '@/components/ui/ConfirmSheet'
 import { HttpMethod } from '@/enums'
 import { needsGmailReconnect } from '@/lib/gmailConnection'
@@ -33,6 +43,7 @@ import {
   Box,
   Button,
   Flex,
+  Link,
   Stack,
   Text,
   useDisclosure,
@@ -50,10 +61,78 @@ const KNOWN_ERROR_REASONS = [
   'no_refresh_token',
   'google_unavailable',
   'invalid_request',
+  'terms_not_accepted',
   'unknown_error'
 ]
 
 const REDIRECT_TOAST_ID = 'gmail-redirect'
+
+const CONSENT_POINTS = [
+  { key: 'readOnly', icon: LockIcon },
+  { key: 'senders', icon: BankIcon },
+  { key: 'stored', icon: ListIcon },
+  { key: 'encrypted', icon: ShieldIcon }
+] as const
+
+/** Before Google's consent screen (docs/diseno-mobile.html 23 C): what
+ * Prospero will read and keep, in plain words. Informative only: the
+ * consent itself is Google's screen plus the accepted privacy policy. */
+const GmailConsentSheet = ({
+  isOpen,
+  onClose,
+  onContinue,
+  isLoading
+}: {
+  isOpen: boolean
+  onClose: () => void
+  onContinue: () => void
+  isLoading: boolean
+}) => {
+  const { t } = useTranslation('settings')
+  return (
+    <BottomSheet
+      isOpen={isOpen}
+      onClose={onClose}
+      title={t('gmail.consent.title')}
+      footer={
+        <Button
+          variant="brand"
+          size="cta"
+          w="full"
+          isLoading={isLoading}
+          onClick={onContinue}
+        >
+          {t('gmail.consent.continue')}
+        </Button>
+      }
+    >
+      <Stack as="ul" listStyleType="none" spacing="10px" mb="14px">
+        {CONSENT_POINTS.map(({ key, icon: Icon }) => (
+          <Flex as="li" key={key} gap="12px" align="flex-start">
+            <IconBox
+              icon={<Icon boxSize="18px" />}
+              bg="brand.subtle"
+              color="brand.text"
+            />
+            <Text fontSize="13.5px" lineHeight="1.45" color="text.primary">
+              {t(`gmail.consent.points.${key}`)}
+            </Text>
+          </Flex>
+        ))}
+      </Stack>
+      <Link
+        href="/privacidad"
+        isExternal
+        fontSize="13px"
+        fontWeight={600}
+        color="brand.text"
+        textDecoration="underline"
+      >
+        {t('gmail.consent.privacy')}
+      </Link>
+    </BottomSheet>
+  )
+}
 
 const NO_INSTITUTIONS: FinancialInstitution[] = []
 const NO_PARSERS: SupportedParser[] = []
@@ -148,6 +227,7 @@ export default function GmailSettingsPage() {
   const showError = useErrorToast()
   const request = useSettingsRequest()
   const addBank = useDisclosure()
+  const consent = useDisclosure()
 
   const {
     data: connection,
@@ -231,7 +311,9 @@ export default function GmailSettingsPage() {
       ])
       toast({ title: t('gmail.toast.synced'), status: 'success' })
     } catch (syncError) {
-      if (syncError instanceof HttpError && syncError.status === 409)
+      if (syncError instanceof HttpError && syncError.status === 403)
+        toast({ title: t('gmail.toast.termsNotAccepted'), status: 'warning' })
+      else if (syncError instanceof HttpError && syncError.status === 409)
         toast({ title: t('gmail.toast.syncRevoked'), status: 'warning' })
       else if (syncError instanceof HttpError && syncError.status === 429)
         toast({ title: t('gmail.toast.syncThrottled'), status: 'warning' })
@@ -351,8 +433,7 @@ export default function GmailSettingsPage() {
               variant="brand"
               size="ctaSm"
               w="full"
-              isLoading={busy === 'connect'}
-              onClick={onConnect}
+              onClick={consent.onOpen}
             >
               {t(needsReconnect ? 'gmail.reconnect' : 'gmail.connect')}
             </Button>
@@ -424,6 +505,12 @@ export default function GmailSettingsPage() {
         )}
       </Stack>
 
+      <GmailConsentSheet
+        isOpen={consent.isOpen}
+        onClose={consent.onClose}
+        onContinue={onConnect}
+        isLoading={busy === 'connect'}
+      />
       <AddBankSheet
         isOpen={addBank.isOpen}
         onClose={addBank.onClose}
