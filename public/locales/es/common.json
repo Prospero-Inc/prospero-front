@@ -596,5 +596,11 @@
     "gmailHint": "Opcional · detecta gastos solo",
     "noMovements": "Todavía no hay movimientos",
     "noMovementsHint": "Usá el botón + para anotar tu primer gasto."
+  },
+  "legal": {
+    "back": "Volver",
+    "updated": "Última actualización: 1 de diciembre de 2026 · Versión {{version}}",
+    "privacyTitle": "Política de privacidad",
+    "termsTitle": "Términos de uso"
   }
 }

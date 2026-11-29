@@ -596,5 +596,11 @@
     "gmailHint": "Optional · detects spending by itself",
     "noMovements": "No movements yet",
     "noMovementsHint": "Use the + button to log your first expense."
+  },
+  "legal": {
+    "back": "Back",
+    "updated": "Last updated: December 1, 2026 · Version {{version}}",
+    "privacyTitle": "Privacy policy",
+    "termsTitle": "Terms of use"
   }
 }
