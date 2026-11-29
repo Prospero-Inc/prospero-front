@@ -19,7 +19,8 @@ const user = {
   payFrequency: 'Biweekly',
   needsPercent: 0.5,
   wantsPercent: 0.3,
-  savingsPercent: 0.2
+  savingsPercent: 0.2,
+  needsTermsAcceptance: false
 }
 
 // Like the real API for a new user: an open period with no income yet
@@ -75,14 +76,52 @@ const reconcileTokens = tag => ({
   accessToken: `fake-access-token-${tag}`,
   refreshToken: `fake-refresh-${tag}-${Date.now()}`
 })
+// Legal / delete account: `terms.<id>@…` hasn't accepted the current legal
+// version until it POSTs /auth/accept-terms; `twofa.<id>@…` has 2FA on.
+const ACCOUNT_TAG = /^(terms|twofa)\.[\w-]+$/
+const acceptedTerms = new Set()
+const accountTag = authorization =>
+  /^Bearer fake-access-token-((?:terms|twofa)\.[\w-]+)$/.exec(
+    authorization ?? ''
+  )?.[1]
+const profileFor = authorization => {
+  const tag = accountTag(authorization) ?? ''
+  return {
+    ...user,
+    enable2FA: tag.startsWith('twofa.'),
+    needsTermsAcceptance: tag.startsWith('terms.') && !acceptedTerms.has(tag)
+  }
+}
+// POST /auth/delete-account: the factor picks the answer (`wrong` /
+// `000000` → 401, `busy` / `409409` → 409, `google-down` / `503503` → 503,
+// `no-password` → 400, `too-many` → 429); anything else is deleted (204).
+const DELETE_OUTCOMES = {
+  wrong: [401, { message: 'Invalid credentials' }],
+  '000000': [401, { message: 'Invalid credentials' }],
+  busy: [409, { message: 'Sync in progress' }],
+  409409: [409, { message: 'Sync in progress' }],
+  'google-down': [503, { message: 'Google did not confirm' }],
+  503503: [503, { message: 'Google did not confirm' }],
+  'no-password': [400, { message: 'Create a password first' }],
+  'too-many': [429, { message: 'Too many requests' }]
+}
+const deleteAccount = body => {
+  const extra = Object.keys(body ?? {}).filter(
+    key => key !== 'password' && key !== 'token'
+  )
+  if (extra.length) return [400, { message: 'Unexpected fields' }]
+  return DELETE_OUTCOMES[body?.token ?? body?.password] ?? [204]
+}
 const loginTokens = body => {
   const tag = String(body?.email ?? '').split('@')[0]
-  if (RECONCILE_TAG.test(tag)) return reconcileTokens(tag)
+  if (RECONCILE_TAG.test(tag) || ACCOUNT_TAG.test(tag))
+    return reconcileTokens(tag)
   return TAGGED.test(tag) ? taggedTokens(tag) : tokens()
 }
 const refreshTokens = body => {
   const tag = /^fake-refresh-(.+)-\d+$/.exec(body?.refreshToken ?? '')?.[1]
-  if (tag && RECONCILE_TAG.test(tag)) return reconcileTokens(tag)
+  if (tag && (RECONCILE_TAG.test(tag) || ACCOUNT_TAG.test(tag)))
+    return reconcileTokens(tag)
   return tag && TAGGED.test(tag)
     ? { ...tokens(), accessToken: `fake-access-token-renewed-${tag}` }
     : tokens()
@@ -204,7 +243,13 @@ const routes = {
   'POST /api/auth/login': body => [201, loginTokens(body)],
   'POST /api/auth/refresh': body => [201, refreshTokens(body)],
   'POST /api/auth/logout': () => [200, {}],
-  'GET /api/auth/profile': () => [200, { msg: 'Profile', user }],
+  'POST /api/auth/delete-account': deleteAccount,
+  // Gmail's OAuth callback: state `terms-not-accepted` is refused like the
+  // backend does for a user who hasn't accepted the current terms.
+  'POST /api/gmail/oauth/complete': body =>
+    body?.state === 'terms-not-accepted'
+      ? [403, { message: 'Terms not accepted' }]
+      : [201, { outcome: 'connected' }],
   'PATCH /api/auth/profile': body => [
     200,
     { msg: 'Profile', user: { ...user, ...body } }
@@ -440,6 +485,22 @@ createServer(async (req, res) => {
     return res.end(JSON.stringify({ message: 'Unauthorized' }))
   }
 
+  if (req.method === 'GET' && path === '/api/auth/profile') {
+    res.statusCode = 200
+    return res.end(
+      JSON.stringify({
+        msg: 'Profile',
+        user: profileFor(req.headers.authorization)
+      })
+    )
+  }
+  if (req.method === 'POST' && path === '/api/auth/accept-terms') {
+    const tag = accountTag(req.headers.authorization)
+    if (tag) acceptedTerms.add(tag)
+    res.statusCode = 204
+    return res.end()
+  }
+
   // Review queue confirmations: PATCH /api/transactions/:id, /api/salary/:id
   const isPatchById =
     req.method === 'PATCH' && /^\/api\/(transactions|salary)\/\d+$/.test(path)
@@ -501,5 +562,5 @@ createServer(async (req, res) => {
     ? handler(body)
     : [404, { message: 'Not found (fake backend)' }]
   res.statusCode = status
-  res.end(JSON.stringify(payload))
+  res.end(status === 204 ? undefined : JSON.stringify(payload))
 }).listen(PORT, () => console.log(`fake backend on :${PORT}`))

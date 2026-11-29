@@ -1,3 +1,4 @@
+import { AuthField, AuthPasswordInput } from '@/components/auth/AuthScreen'
 import {
   Chevron,
   CodeInput,
@@ -9,7 +10,12 @@ import {
   StatusCardHeader,
   StatusPill
 } from '@/components/design/settings'
-import { KeyIcon, ShieldIcon, SignOutIcon } from '@/components/icons/app'
+import {
+  KeyIcon,
+  ShieldIcon,
+  SignOutIcon,
+  TrashIcon
+} from '@/components/icons/app'
 import { SettingsLayout } from '@/components/settings/SettingsLayout'
 import { settingsStaticProps } from '@/components/settings/settingsStaticProps'
 import { useSettingsRequest } from '@/components/settings/useSettingsRequest'
@@ -17,9 +23,19 @@ import { BottomSheet } from '@/components/ui/BottomSheet'
 import { useConfirm } from '@/components/ui/ConfirmSheet'
 import { HttpMethod } from '@/enums'
 import type { Profile } from '@/interfaces'
+import { HttpError } from '@/lib/http'
 import { signOutAndUnsubscribePush } from '@/lib/signOutAndUnsubscribePush'
 import { useApi, useRevalidateApi } from '@/lib/useApi'
-import { Box, Button, Text, useDisclosure, useToast } from '@chakra-ui/react'
+import type { GmailConnectionStatus } from '@/services/gmail'
+import {
+  Box,
+  Button,
+  ListItem,
+  Text,
+  UnorderedList,
+  useDisclosure,
+  useToast
+} from '@chakra-ui/react'
 import { useSession } from 'next-auth/react'
 import { useTranslation } from 'next-i18next'
 import NextLink from 'next/link'
@@ -116,6 +132,215 @@ const DisableTwoFactorSheet = ({
   )
 }
 
+type DeleteError = 'wrong' | 'noPassword' | null
+
+/** Eliminar cuenta (docs/diseno-mobile.html 23 D): the re-authentication is
+ * the destructive confirmation, so there's no ConfirmSheet on top. With
+ * 2FA on only the code counts (POST /auth/delete-account). */
+const DeleteAccountSheet = ({
+  isOpen,
+  onClose,
+  hasTwoFactor,
+  onChangePassword
+}: {
+  isOpen: boolean
+  onClose: () => void
+  hasTwoFactor: boolean
+  onChangePassword: () => void
+}) => {
+  const { t } = useTranslation('settings')
+  const toast = useToast()
+  const request = useSettingsRequest()
+  const { data: session } = useSession()
+  const { data: gmail } = useApi<GmailConnectionStatus>('gmail/connection')
+  const [value, setValue] = useState('')
+  const [error, setError] = useState<DeleteError>(null)
+  const [isSaving, setIsSaving] = useState(false)
+
+  const close = () => {
+    setValue('')
+    setError(null)
+    onClose()
+  }
+
+  const warn = (title: string) =>
+    toast({ title, status: 'warning', isClosable: true, duration: 8000 })
+
+  const submit = async (factor: string) => {
+    if (!factor || isSaving) return
+    if (hasTwoFactor && factor.length !== CODE_LENGTH) return
+    setIsSaving(true)
+    setError(null)
+    try {
+      await request(
+        '/proxy/delete-account',
+        HttpMethod.POST,
+        hasTwoFactor ? { token: factor } : { password: factor }
+      )
+      // Nothing left server-side: the push unsubscribe and the logout
+      // revocation are best-effort and simply find no rows.
+      await signOutAndUnsubscribePush(session?.accessToken, {
+        callbackUrl: '/auth/login?accountDeleted=1'
+      })
+      return
+    } catch (deleteError) {
+      const status =
+        deleteError instanceof HttpError ? deleteError.status : undefined
+      if (status === 401) {
+        setValue('')
+        setError('wrong')
+      } else if (status === 400)
+        // Field lengths are capped below, so a 400 here is the account
+        // having neither a password nor 2FA (passwordRequiredToDelete).
+        setError('noPassword')
+      else if (status === 409)
+        // The code wasn't spent: the same one works once the sync ends.
+        warn(t('security.delete.syncInProgress'))
+      else if (status === 503) {
+        // The backend spent this TOTP step before Google failed.
+        if (hasTwoFactor) setValue('')
+        warn(
+          t(
+            hasTwoFactor
+              ? 'security.delete.googleDownCode'
+              : 'security.delete.googleDown'
+          )
+        )
+      } else if (status === 429) warn(t('security.delete.tooManyAttempts'))
+      else
+        toast({
+          title: t('error'),
+          description:
+            deleteError instanceof Error ? deleteError.message : undefined,
+          status: 'error',
+          isClosable: true
+        })
+    }
+    setIsSaving(false)
+  }
+
+  return (
+    <BottomSheet
+      isOpen={isOpen}
+      onClose={close}
+      title={t('security.delete.title')}
+      footer={
+        <Button
+          variant="dangerSolid"
+          size="cta"
+          w="full"
+          isDisabled={
+            hasTwoFactor ? value.length !== CODE_LENGTH : value.length === 0
+          }
+          isLoading={isSaving}
+          onClick={() => submit(value)}
+        >
+          {t('security.delete.confirm')}
+        </Button>
+      }
+    >
+      <Text fontSize="13.5px" color="text.secondary" lineHeight="1.5" mb="8px">
+        {t('security.delete.intro')}
+      </Text>
+      <UnorderedList
+        fontSize="13.5px"
+        lineHeight="1.6"
+        color="text.primary"
+        ml="18px"
+        mb="8px"
+      >
+        <ListItem>{t('security.delete.items.movements')}</ListItem>
+        <ListItem>{t('security.delete.items.fixed')}</ListItem>
+        <ListItem>{t('security.delete.items.connections')}</ListItem>
+      </UnorderedList>
+      <Text fontSize="13.5px" color="text.secondary" lineHeight="1.5" mb="18px">
+        {gmail?.connected && `${t('security.delete.gmail')} `}
+        <Text as="b" color="text.primary">
+          {t('security.delete.irreversible')}
+        </Text>
+      </Text>
+      {hasTwoFactor ? (
+        <>
+          <Text fontSize="13px" fontWeight={600} color="field.label" mb="10px">
+            {t('security.delete.codeLabel')}
+          </Text>
+          <CodeInput
+            value={value}
+            onChange={next => {
+              setValue(next)
+              setError(null)
+            }}
+            onComplete={submit}
+            digitLabel={position => t('security.codeDigit', { position })}
+            isInvalid={error === 'wrong'}
+            isDisabled={isSaving}
+          />
+          {error === 'wrong' && (
+            <Text
+              role="alert"
+              textAlign="center"
+              fontSize="13px"
+              color="money.expenseText"
+              mt="10px"
+            >
+              {t('security.wrongCode')}
+            </Text>
+          )}
+        </>
+      ) : (
+        <Box
+          as="form"
+          onSubmit={(event: { preventDefault: () => void }) => {
+            event.preventDefault()
+            submit(value)
+          }}
+        >
+          <AuthField
+            id="delete-account-password"
+            label={t('security.delete.passwordLabel')}
+            error={
+              error === 'wrong' ? t('security.delete.wrongPassword') : undefined
+            }
+            mb="0"
+          >
+            <AuthPasswordInput
+              id="delete-account-password"
+              name="password"
+              autoComplete="current-password"
+              maxLength={128}
+              value={value}
+              onChange={event => {
+                setValue(event.target.value)
+                setError(null)
+              }}
+              isInvalid={error === 'wrong'}
+              isDisabled={isSaving}
+            />
+          </AuthField>
+        </Box>
+      )}
+      {error === 'noPassword' && (
+        <Box role="alert" mt="12px">
+          <Text fontSize="13px" color="money.expenseText" mb="8px">
+            {t('security.delete.noPassword')}
+          </Text>
+          <Button
+            variant="line"
+            size="ctaSm"
+            w="full"
+            onClick={() => {
+              close()
+              onChangePassword()
+            }}
+          >
+            {t('security.changePassword')}
+          </Button>
+        </Box>
+      )}
+    </BottomSheet>
+  )
+}
+
 /**
  * Seguridad (docs/diseno-mobile.html, 09): two-step verification with its
  * state and one button, changing the password by email, and signing out of
@@ -128,6 +353,7 @@ export default function SecuritySettingsPage() {
   const request = useSettingsRequest()
   const revalidateApi = useRevalidateApi()
   const disableSheet = useDisclosure()
+  const deleteSheet = useDisclosure()
   const { data: session } = useSession()
   const { data, error } = useApi<{ user: Profile }>('auth/profile')
   const profile = data?.user
@@ -279,10 +505,33 @@ export default function SecuritySettingsPage() {
       </ListCard>
       <Help>{t('security.everywhereHelp')}</Help>
 
+      <Group>{t('security.delete.group')}</Group>
+      <ListCard>
+        <ListRow
+          onClick={deleteSheet.onOpen}
+          color="money.expenseText"
+          icon={
+            <IconBox
+              icon={<TrashIcon boxSize="18px" />}
+              bg="tint.expense"
+              color="money.expenseText"
+            />
+          }
+          label={t('security.delete.row')}
+        />
+      </ListCard>
+      <Help>{t('security.delete.help')}</Help>
+
       <DisableTwoFactorSheet
         isOpen={disableSheet.isOpen}
         onClose={disableSheet.onClose}
         onDisabled={() => revalidateApi('auth/profile')}
+      />
+      <DeleteAccountSheet
+        isOpen={deleteSheet.isOpen}
+        onClose={deleteSheet.onClose}
+        hasTwoFactor={isOn}
+        onChangePassword={onChangePassword}
       />
     </SettingsLayout>
   )
