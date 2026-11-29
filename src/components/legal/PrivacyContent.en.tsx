@@ -5,7 +5,7 @@ export const PrivacyContentEn = () => (
   <>
     <h2>1. Who is responsible</h2>
     <p>
-      Prospero is a free personal budgeting app made by Michael Scott Lovo
+      Alcanza is a free personal budgeting app made by Michael Scott Lovo
       Rodriguez, an individual domiciled in El Salvador (&quot;we&quot;), who is
       responsible for processing your data under El Salvador&apos;s Personal
       Data Protection Law. Contact:{' '}
@@ -83,7 +83,7 @@ export const PrivacyContentEn = () => (
       .
     </p>
     <p>
-      <b>Limited Use.</b> Prospero&apos;s use and transfer to any other app of
+      <b>Limited Use.</b> Alcanza&apos;s use and transfer to any other app of
       information received from Google APIs will adhere to{' '}
       <ExtLink href={LIMITED_USE_URL}>
         Google API Services User Data Policy
@@ -180,7 +180,7 @@ export const PrivacyContentEn = () => (
     </p>
 
     <h2>9. Minors</h2>
-    <p>Prospero is not meant for people under 18.</p>
+    <p>Alcanza is not meant for people under 18.</p>
 
     <h2>10. Changes</h2>
     <p>

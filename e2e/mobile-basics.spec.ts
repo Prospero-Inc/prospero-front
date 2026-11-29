@@ -102,10 +102,22 @@ test.describe('signed-in pages', () => {
 test('the installed app opens on the dashboard', async ({ request }) => {
   const manifest = await (await request.get('/manifest.json')).json()
   expect(manifest).toMatchObject({
+    name: 'Alcanza',
+    short_name: 'Alcanza',
     start_url: '/dashboard',
     scope: '/',
     lang: 'es'
   })
+})
+
+test('the email logo is public (backend emails link to it)', async ({
+  request
+}) => {
+  const response = await request.get('/brand/email-logo.png', {
+    maxRedirects: 0
+  })
+  expect(response.status()).toBe(200)
+  expect(response.headers()['content-type']).toBe('image/png')
 })
 
 test.describe('before JavaScript takes over', () => {

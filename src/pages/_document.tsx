@@ -25,7 +25,7 @@ const SPLASH_CSS = `
 }
 #app-splash.is-hidden { opacity: 0; visibility: hidden; }
 #app-splash img { width: 96px; height: 96px; border-radius: 22px; animation: app-splash-pulse 1.4s ease-in-out infinite; }
-#app-splash .app-splash-name { font-size: 22px; font-weight: 700; letter-spacing: 0.02em; }
+#app-splash .app-splash-name { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; }
 #app-splash .app-splash-bar { width: 120px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
 #app-splash .app-splash-bar::after { content: ''; display: block; width: 40%; height: 100%; border-radius: 2px; background: #fff; animation: app-splash-slide 1.1s ease-in-out infinite; }
 @keyframes app-splash-pulse { 50% { transform: scale(0.94); } }
@@ -62,7 +62,7 @@ export default function Document({ locale }: DocumentProps) {
         <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="apple-mobile-web-app-title" content="Prospero" />
+        <meta name="apple-mobile-web-app-title" content="Alcanza" />
         {IOS_SPLASH.map(([width, height, ratio]) => (
           <link
             key={`${width}x${height}@${ratio}`}
@@ -77,7 +77,7 @@ export default function Document({ locale }: DocumentProps) {
         <ColorModeScript initialColorMode={theme.config.initialColorMode} />
         <div id="app-splash" aria-hidden="true">
           <img src="/icons/icon-192.png" alt="" width={96} height={96} />
-          <span className="app-splash-name">Prospero</span>
+          <span className="app-splash-name">alcanza</span>
           <div className="app-splash-bar" />
         </div>
         <noscript>

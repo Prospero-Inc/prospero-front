@@ -120,7 +120,7 @@
     "consent": {
       "title": "Conectar Gmail",
       "points": {
-        "readOnly": "Prospero le pide a Google permiso de solo lectura a tu Gmail.",
+        "readOnly": "Alcanza le pide a Google permiso de solo lectura a tu Gmail.",
         "senders": "Solo buscamos correos de los remitentes de tus bancos que configures abajo. No leemos ni guardamos otros correos.",
         "stored": "De cada aviso guardamos el monto, la fecha, el comercio y el remitente; el resto del correo no se guarda.",
         "encrypted": "Los permisos se guardan cifrados. Podés desconectar cuando quieras desde aquí o desde tu cuenta de Google."
@@ -145,12 +145,12 @@
         "denied": "Bloqueadas en este navegador",
         "available": "Desactivadas en este dispositivo"
       },
-      "help": "Te avisamos aunque Prospero esté cerrado. Activalo en cada celular o computadora donde quieras recibir avisos.",
+      "help": "Te avisamos aunque Alcanza esté cerrado. Activalo en cada celular o computadora donde quieras recibir avisos.",
       "fix": {
-        "iosRequiresInstall": "En iPhone y iPad, Safari solo permite notificaciones si instalás Prospero: tocá Compartir → \"Agregar a pantalla de inicio\" y abrí la app desde ese ícono.",
+        "iosRequiresInstall": "En iPhone y iPad, Safari solo permite notificaciones si instalás Alcanza: tocá Compartir → \"Agregar a pantalla de inicio\" y abrí la app desde ese ícono.",
         "unsupported": "Probá desde otro navegador, o instalá la app en tu celular.",
         "noServiceWorker": "Recargá la página y probá de nuevo.",
-        "serverDisabled": "Las notificaciones push todavía no están habilitadas en Prospero.",
+        "serverDisabled": "Las notificaciones push todavía no están habilitadas en Alcanza.",
         "denied": "Para activarlas, abrí la configuración del sitio en tu navegador (el ícono junto a la dirección), permití las notificaciones y recargá la página."
       },
       "errorTitle": "No pudimos cambiar las notificaciones push",
@@ -251,7 +251,7 @@
   },
   "shortcut": {
     "title": "Atajo de iPhone",
-    "intro": "Cada vez que pagués acercando el iPhone o el Watch, el gasto se guarda solo en Prospero.",
+    "intro": "Cada vez que pagués acercando el iPhone o el Watch, el gasto se guarda solo en Alcanza.",
     "help": "Funciona con iPhone y iOS 17 o posterior. Las compras con la tarjeta física o en línea no lo activan: esas siguen llegando por Gmail.",
     "steps": "Pasos para configurarlo",
     "stepState": {
