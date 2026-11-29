@@ -54,7 +54,7 @@
   },
   "dashboard": {
     "pageTitle": "Home",
-    "pageDescription": "Prospero home page",
+    "pageDescription": "Alcanza home page",
     "daysElapsed": "{{count}} days elapsed",
     "daysRemaining": "{{count}} estimated days remaining",
     "budgetTitle": "Period budget",
@@ -177,7 +177,7 @@
   "routeLoading": "Loading…",
   "authPages": {
     "login": {
-      "title": "Sign in · Prospero",
+      "title": "Sign in · Alcanza",
       "description": "Access your budget"
     }
   },
@@ -185,7 +185,7 @@
     "toggle": "Show or hide the password"
   },
   "swUpdate": {
-    "text": "A new version of Prospero is available.",
+    "text": "A new version of Alcanza is available.",
     "action": "Update"
   },
   "confirmSheet": {
@@ -409,14 +409,14 @@
     "iphone": "iPhone"
   },
   "welcome": {
-    "pageTitle": "First steps · Prospero",
+    "pageTitle": "First steps · Alcanza",
     "step": "Step {{step}} of {{total}}",
     "continue": "Continue",
     "back": "Back",
     "error": "We couldn't save. Please try again.",
     "frequency": {
       "title": "How often are you paid?",
-      "hint": "Prospero builds your budget from each payday, not from the calendar month.",
+      "hint": "Alcanza builds your budget from each payday, not from the calendar month.",
       "Biweekly": "Every two weeks",
       "Monthly": "Once a month",
       "BiweeklyHint": "Two payments a month, even if the dates vary",
@@ -521,7 +521,7 @@
       "lostIntro": "If you changed or lost your phone, you can link the app again with the key you saved when you turned verification on:",
       "lostStep1": "Install an authenticator app (Google Authenticator, Microsoft Authenticator or another).",
       "lostStep2": "Add a new account and choose to enter the key by hand.",
-      "lostStep3": "Paste the key: the app will show the same 6-digit code Prospero expects.",
+      "lostStep3": "Paste the key: the app will show the same 6-digit code Alcanza expects.",
       "lostNoKey": "If you didn't save the key, there's no way to recover access from the app for now."
     },
     "forgot": {
@@ -559,13 +559,13 @@
   "states": {
     "retry": "Try again",
     "offline": {
-      "pageTitle": "Offline · Prospero",
+      "pageTitle": "Offline · Alcanza",
       "title": "You're offline",
-      "text": "Prospero needs internet to show your data. For security, we don't keep your movements on the phone.",
+      "text": "Alcanza needs internet to show your data. For security, we don't keep your movements on the phone.",
       "banner": "Offline · changes can't be saved"
     },
     "serverError": {
-      "pageTitle": "Something went wrong · Prospero",
+      "pageTitle": "Something went wrong · Alcanza",
       "title": "Something went wrong on our side",
       "text": "Your data is safe. Try again in a moment."
     },
@@ -610,7 +610,7 @@
     "accept": "I accept the <terms>Terms of use</terms> and the <privacy>Privacy policy</privacy>.",
     "gate": {
       "title": "Before you continue",
-      "lead": "We updated how we look after your data. Read the key points and accept to keep using Prospero.",
+      "lead": "We updated how we look after your data. Read the key points and accept to keep using Alcanza.",
       "points": {
         "data": "We only keep what your budget needs. We don’t sell your data.",
         "gmail": "If you connect Gmail, we only read your banks’ alerts, and can’t write or delete anything.",

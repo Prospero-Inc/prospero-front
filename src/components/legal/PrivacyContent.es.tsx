@@ -6,7 +6,7 @@ export const PrivacyContentEs = () => (
   <>
     <h2>1. Quién es responsable</h2>
     <p>
-      Prospero es una app personal de presupuesto, gratuita y hecha por Michael
+      Alcanza es una app personal de presupuesto, gratuita y hecha por Michael
       Scott Lovo Rodriguez, persona natural con domicilio en El Salvador
       (&quot;nosotros&quot;). Responde por el tratamiento de tus datos según la
       Ley para la Protección de Datos Personales de El Salvador. Contacto:{' '}
@@ -87,7 +87,7 @@ export const PrivacyContentEs = () => (
       .
     </p>
     <p>
-      <b>Uso limitado (Limited Use).</b> El uso que hace Prospero de la
+      <b>Uso limitado (Limited Use).</b> El uso que hace Alcanza de la
       información recibida de las API de Google, y su transferencia a cualquier
       otra app, se ajusta a la{' '}
       <ExtLink href={LIMITED_USE_URL}>
@@ -102,8 +102,8 @@ export const PrivacyContentEs = () => (
     </p>
     <p lang="en">
       <i>
-        Prospero&apos;s use and transfer to any other app of information
-        received from Google APIs will adhere to{' '}
+        Alcanza&apos;s use and transfer to any other app of information received
+        from Google APIs will adhere to{' '}
         <ExtLink href={LIMITED_USE_URL}>
           Google API Services User Data Policy
         </ExtLink>
@@ -197,7 +197,7 @@ export const PrivacyContentEs = () => (
     </p>
 
     <h2>9. Menores</h2>
-    <p>Prospero no está pensada para menores de 18 años.</p>
+    <p>Alcanza no está pensada para menores de 18 años.</p>
 
     <h2>10. Cambios</h2>
     <p>

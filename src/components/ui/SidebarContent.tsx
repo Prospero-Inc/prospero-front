@@ -4,10 +4,8 @@ import {
   BoxProps,
   useBreakpointValue,
   Flex,
-  Icon,
   CloseButton,
   Box,
-  Text,
   useColorMode
 } from '@chakra-ui/react'
 import { useTranslation } from 'next-i18next'
@@ -90,9 +88,9 @@ export const SidebarContent = ({ onClose, ...rest }: SidebarProps) => {
       {...rest}
     >
       <Flex h="20" alignItems={variant} mx="8" justifyContent={variant}>
-        <Text fontFamily="monospace" pr={3} fontWeight="bold">
-          <Icon as={Brand} />
-        </Text>
+        <Box pr={3}>
+          <Brand />
+        </Box>
         {onClose && (
           <CloseButton
             display={{ base: 'flex', md: 'none' }}

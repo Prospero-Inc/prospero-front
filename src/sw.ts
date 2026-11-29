@@ -20,7 +20,7 @@ declare global {
 
 declare const self: ServiceWorkerGlobalScope
 
-const DEFAULT_TITLE = 'Prospero'
+const DEFAULT_TITLE = 'Alcanza'
 const DEFAULT_URL = '/dashboard'
 const ICON = '/icons/icon-192.png'
 

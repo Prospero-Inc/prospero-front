@@ -95,7 +95,7 @@ test('setup: three steps, the install link and the note', async ({ page }) => {
   await expect(heading(page)).toBeVisible()
   await expect(
     page.getByText(
-      'Cada vez que pagués acercando el iPhone o el Watch, el gasto se guarda solo en Prospero.'
+      'Cada vez que pagués acercando el iPhone o el Watch, el gasto se guarda solo en Alcanza.'
     )
   ).toBeVisible()
   const steps = page.getByRole('list', { name: 'Pasos para configurarlo' })
