@@ -57,7 +57,10 @@ test('creates a fixed expense from the new sheet', async ({ page }) => {
   await sheet.getByRole('button', { name: 'Necesidad' }).click()
   await sheet.getByLabel('Vence').selectOption('28')
   await expect(sheet.getByText('Día 28 de cada mes')).toBeVisible()
-  await sheet.getByRole('switch', { name: 'Recordarme' }).click()
+  // New fixed expenses remind by default.
+  await expect(
+    sheet.getByRole('switch', { name: 'Recordarme' })
+  ).toHaveAttribute('aria-checked', 'true')
   await save.click()
 
   await expect
