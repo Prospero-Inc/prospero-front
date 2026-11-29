@@ -7,6 +7,7 @@ import {
   meetsPasswordPolicy,
   PasswordRules
 } from '@/components/auth/AuthScreen'
+import { AcceptTermsCheckbox } from '@/components/legal/AcceptTermsCheckbox'
 import { HttpMethod } from '@/enums'
 import { localApiService } from '@/lib/localApiService'
 import { Box, Button, Flex, Input, useToast } from '@chakra-ui/react'
@@ -18,6 +19,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 type Field = 'firstName' | 'lastName' | 'email' | 'username' | 'password'
 type Values = Record<Field, string>
+type ErrorKey = Field | 'acceptTerms'
 
 const EMPTY: Values = {
   firstName: '',
@@ -37,13 +39,14 @@ export const RegisterView = () => {
   const router = useRouter()
   const toast = useToast()
   const [values, setValues] = useState<Values>(EMPTY)
+  const [acceptTerms, setAcceptTerms] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
 
   const set = (field: Field) => (value: string) =>
     setValues(current => ({ ...current, [field]: value }))
 
-  const errors: Partial<Record<Field, string>> = {
+  const errors: Partial<Record<ErrorKey, string>> = {
     ...(!values.firstName.trim() && {
       firstName: t('account.register.required')
     }),
@@ -58,10 +61,13 @@ export const RegisterView = () => {
     }),
     ...(!meetsPasswordPolicy(values.password) && {
       password: t('account.register.weakSecret')
+    }),
+    ...(!acceptTerms && {
+      acceptTerms: t('account.register.acceptTermsRequired')
     })
   }
   // Errors show once they tried to send, not while typing the first time.
-  const errorOf = (field: Field) => (submitted ? errors[field] : undefined)
+  const errorOf = (field: ErrorKey) => (submitted ? errors[field] : undefined)
 
   const onSubmit = async (event: FormEvent) => {
     event.preventDefault()
@@ -79,7 +85,8 @@ export const RegisterView = () => {
           email,
           // The API's field name (sic).
           usernName: values.username.trim(),
-          password: values.password
+          password: values.password,
+          acceptTerms: true
         }
       })
       router.push({
@@ -186,6 +193,12 @@ export const RegisterView = () => {
           />
         </AuthField>
         <PasswordRules value={values.password} />
+        <AcceptTermsCheckbox
+          id="register-acceptTerms"
+          isChecked={acceptTerms}
+          onChange={setAcceptTerms}
+          error={errorOf('acceptTerms')}
+        />
         <Button
           type="submit"
           variant="brand"

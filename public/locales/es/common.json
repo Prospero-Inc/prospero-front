@@ -33,7 +33,8 @@
     "welcome": "Hola de nuevo",
     "tagline": "Tu presupuesto, anclado a tus fechas de pago.",
     "noAccount": "¿No tenés cuenta?",
-    "createAccount": "Crear cuenta"
+    "createAccount": "Crear cuenta",
+    "accountDeleted": "Tu cuenta fue eliminada."
   },
   "budgeCalculator": {
     "labelSalary": "Ingresos mensuales después de impuestos",
@@ -214,7 +215,8 @@
     "sections": {
       "connections": "Conexiones",
       "account": "Cuenta",
-      "preferences": "Preferencias"
+      "preferences": "Preferencias",
+      "legal": "Legal"
     },
     "gmail": "Gmail y bancos",
     "reconcile": "Cuadrar con el banco",
@@ -469,7 +471,8 @@
       "required": "Completá este campo",
       "invalidEmail": "Escribí un correo válido",
       "weakSecret": "La contraseña todavía no cumple todos los requisitos",
-      "error": "No pudimos crear tu cuenta"
+      "error": "No pudimos crear tu cuenta",
+      "acceptTermsRequired": "Tenés que aceptarlos para crear la cuenta"
     },
     "checkEmail": {
       "pageTitle": "Revisá tu correo",
@@ -601,6 +604,9 @@
     "back": "Volver",
     "updated": "Última actualización: 1 de diciembre de 2026 · Versión {{version}}",
     "privacyTitle": "Política de privacidad",
-    "termsTitle": "Términos de uso"
+    "termsTitle": "Términos de uso",
+    "privacyLink": "Privacidad",
+    "termsLink": "Términos",
+    "accept": "Acepto los <terms>Términos de uso</terms> y la <privacy>Política de privacidad</privacy>."
   }
 }

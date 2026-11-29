@@ -1,7 +1,11 @@
+/** Body of POST /auth/signup, as RegisterView sends it. */
 export interface RegisterViewProps {
-  name: string
+  firstName: string
   lastName: string
   email: string
+  // The API's field name (sic).
+  usernName: string
   password: string
-  userName: string
+  /** The backend rejects the signup (400) unless it's `true`. */
+  acceptTerms: true
 }

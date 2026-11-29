@@ -1,3 +1,4 @@
+import { CheckIcon } from '@/components/icons/app'
 import { PasswordInput } from '@/components/ui'
 import { CookiesEnum, HttpMethod } from '@/enums'
 import { useYupValidationResolver } from '@/hooks/useYupValidationResolver'
@@ -11,7 +12,9 @@ import { localApiService } from '@/lib/localApiService'
 import { cookiesPlugin } from '@/plugins'
 import { Stack, useToast } from '@chakra-ui/react'
 import {
+  Box,
   Button,
+  Flex,
   FormControl,
   FormLabel,
   Input,
@@ -153,6 +156,23 @@ export const LoginView = () => {
       w={'full'}
       spacing={0}
     >
+      {router.query.accountDeleted === '1' && (
+        <Flex
+          role="status"
+          align="center"
+          gap="10px"
+          mb="18px"
+          p="12px 14px"
+          bg="tint.income"
+          borderRadius="14px"
+          fontSize="13.5px"
+          fontWeight={600}
+          color="text.primary"
+        >
+          <CheckIcon boxSize="20px" color="money.incomeText" flex="none" />
+          {t('login.accountDeleted')}
+        </Flex>
+      )}
       <FormControl mb="14px" isInvalid={Boolean(errors.email)}>
         <FormLabel {...FIELD_LABEL_STYLE}>{t('login.labelEmail')}</FormLabel>
         <Controller
@@ -233,6 +253,15 @@ export const LoginView = () => {
           {t('login.createAccount')}
         </Link>
       </Text>
+      <Box textAlign="center" fontSize="12px" color="text.secondary" mt="16px">
+        <Link as={NextLink} href="/privacidad" textDecoration="underline">
+          {t('legal.privacyLink')}
+        </Link>
+        {' · '}
+        <Link as={NextLink} href="/terminos" textDecoration="underline">
+          {t('legal.termsLink')}
+        </Link>
+      </Box>
     </Stack>
   )
 }

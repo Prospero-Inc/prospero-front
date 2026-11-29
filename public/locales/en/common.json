@@ -33,7 +33,8 @@
     "welcome": "Welcome back",
     "tagline": "Your budget, anchored to your paydays.",
     "noAccount": "Don't have an account?",
-    "createAccount": "Create account"
+    "createAccount": "Create account",
+    "accountDeleted": "Your account was deleted."
   },
   "budgeCalculator": {
     "labelSalary": "Monthly income after taxes",
@@ -214,7 +215,8 @@
     "sections": {
       "connections": "Connections",
       "account": "Account",
-      "preferences": "Preferences"
+      "preferences": "Preferences",
+      "legal": "Legal"
     },
     "gmail": "Gmail and banks",
     "reconcile": "Reconcile with the bank",
@@ -469,7 +471,8 @@
       "required": "Fill in this field",
       "invalidEmail": "Enter a valid email",
       "weakSecret": "The password doesn't meet all the requirements yet",
-      "error": "We couldn't create your account"
+      "error": "We couldn't create your account",
+      "acceptTermsRequired": "You need to accept them to create the account"
     },
     "checkEmail": {
       "pageTitle": "Check your email",
@@ -601,6 +604,9 @@
     "back": "Back",
     "updated": "Last updated: December 1, 2026 · Version {{version}}",
     "privacyTitle": "Privacy policy",
-    "termsTitle": "Terms of use"
+    "termsTitle": "Terms of use",
+    "privacyLink": "Privacy",
+    "termsLink": "Terms",
+    "accept": "I accept the <terms>Terms of use</terms> and the <privacy>Privacy policy</privacy>."
   }
 }

@@ -11,6 +11,8 @@ import {
   CheckIcon,
   ChevronRightIcon,
   GlobeIcon,
+  ListIcon,
+  LockIcon,
   MailIcon,
   MoonIcon,
   PhoneIcon,
@@ -242,6 +244,22 @@ export default function MorePage() {
             icon={<IconBox icon={<MoonIcon boxSize="18px" />} />}
             label={t('more.appearance')}
             value={t(`more.appearanceName.${appearance}`)}
+          />
+        </List>
+
+        <Group>{t('more.sections.legal')}</Group>
+        <List>
+          <Row
+            href="/privacidad"
+            icon={<IconBox icon={<LockIcon boxSize="18px" />} />}
+            label={t('legal.privacyLink')}
+            value={chevron}
+          />
+          <Row
+            href="/terminos"
+            icon={<IconBox icon={<ListIcon boxSize="18px" />} />}
+            label={t('legal.termsTitle')}
+            value={chevron}
           />
         </List>
 
