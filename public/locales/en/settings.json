@@ -72,7 +72,8 @@
       "synced": "We checked your latest emails",
       "syncRevoked": "Google cut off access: connect Gmail again to sync",
       "syncThrottled": "You synced a moment ago; wait a minute",
-      "disconnected": "Gmail disconnected"
+      "disconnected": "Gmail disconnected",
+      "termsNotAccepted": "Accept the Terms and the Privacy policy to sync"
     },
     "errors": {
       "cancelled": "You cancelled the Gmail connection.",
@@ -81,7 +82,8 @@
       "no_refresh_token": "Google didn't give us the permissions we need. Try again and accept all of them.",
       "google_unavailable": "Google isn't available right now. Try later.",
       "invalid_request": "The connection request isn't valid. Try again.",
-      "unknown_error": "Something went wrong connecting Gmail. Try again."
+      "unknown_error": "Something went wrong connecting Gmail. Try again.",
+      "terms_not_accepted": "Accept the Terms and the Privacy policy to connect Gmail."
     },
     "banks": {
       "title": "Banks we read",
@@ -114,6 +116,17 @@
       "confirmDelete": "Delete {{name}}?",
       "reader": "Which alerts we can read",
       "readerManual": "None (manual only)"
+    },
+    "consent": {
+      "title": "Connect Gmail",
+      "points": {
+        "readOnly": "Prospero asks Google for read-only access to your Gmail.",
+        "senders": "We only look for emails from the bank senders you set up below. We don’t read or keep any other email.",
+        "stored": "From each alert we keep the amount, date, merchant and sender; the rest of the email isn’t kept.",
+        "encrypted": "Permissions are stored encrypted. You can disconnect whenever you want, here or from your Google account."
+      },
+      "privacy": "Privacy policy",
+      "continue": "Continue to Google"
     }
   },
   "notifications": {
@@ -190,7 +203,30 @@
     "everywhereHelp": "Useful if you lost a phone or signed in on someone else's computer.",
     "everywhereTitle": "Sign out of all devices?",
     "everywhereDescription": "You'll have to sign in again on every phone and computer, this one included. The others drop out within 15 minutes.",
-    "everywhereConfirm": "Sign out everywhere"
+    "everywhereConfirm": "Sign out everywhere",
+    "delete": {
+      "group": "Account",
+      "row": "Delete account",
+      "help": "Erases your movements, income, fixed expenses and connections. It can’t be undone.",
+      "title": "Delete account",
+      "intro": "This erases for good:",
+      "items": {
+        "movements": "your movements and income",
+        "fixed": "your fixed expenses and reconciliations",
+        "connections": "banks, cards, Shortcut and alerts"
+      },
+      "gmail": "We also disconnect Gmail at Google.",
+      "irreversible": "It can’t be undone.",
+      "codeLabel": "Code from your authenticator app",
+      "passwordLabel": "Your password",
+      "confirm": "Delete my account",
+      "wrongPassword": "That password isn’t right.",
+      "noPassword": "Your account has no password. First create one with \"Change password\", then come back to delete it.",
+      "syncInProgress": "We’re syncing your Gmail. Try again in a minute.",
+      "googleDown": "Google didn’t confirm disconnecting Gmail, so nothing was deleted. Try again in a while.",
+      "googleDownCode": "Google didn’t confirm disconnecting Gmail, so nothing was deleted. Wait for the next code in your app (about 30 seconds) and try again.",
+      "tooManyAttempts": "Too many attempts. Try again in 15 minutes."
+    }
   },
   "twoFactorSetup": {
     "title": "Turn on 2FA",

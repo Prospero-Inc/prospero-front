@@ -1,6 +1,6 @@
 import { config } from '@/config'
 import { HttpMethod } from '@/enums'
-import { externalApiService } from '@/lib/apiService'
+import { externalApiService, HttpError } from '@/lib/apiService'
 import { runWithClientIp } from '@/lib/server/clientIp'
 import type { NextApiRequest, NextApiResponse } from 'next'
 import { getServerSession } from 'next-auth/next'
@@ -38,6 +38,9 @@ const completeAndGetRedirect = async (
     })
     return settingsUrl(outcome)
   } catch (requestError) {
+    // The backend won't connect Gmail until the current terms are accepted.
+    if (requestError instanceof HttpError && requestError.status === 403)
+      return settingsUrl('terms_not_accepted')
     console.error('Error completing Gmail OAuth', requestError)
     return settingsUrl('unknown_error')
   }

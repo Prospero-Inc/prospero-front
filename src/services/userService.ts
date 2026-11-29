@@ -69,7 +69,40 @@ const resendVerification = async (
   })
 }
 
+/** Records that the signed-in user accepted the current legal version
+ * (the backend picks the version). 204, idempotent. */
+const acceptTerms = async (_ignore: unknown, params: Params | unknown) => {
+  const { lang, authorization } = params as Params
+  return await externalApiService.request({
+    method: HttpMethod.POST,
+    endPoint: '/auth/accept-terms',
+    headers: { 'x-lang': `${lang}`, Authorization: authorization }
+  })
+}
+
+/** Deletes the signed-in user and everything of theirs (204). `token` is
+ * the TOTP code when 2FA is on, else `password`. */
+const deleteAccount = async (
+  data: { password?: string; token?: string },
+  params: Params | unknown
+) => {
+  const { lang, authorization } = params as Params
+  // Only the two known fields: the backend rejects anything else (400).
+  const body =
+    typeof data?.token === 'string'
+      ? { token: data.token }
+      : { password: data?.password }
+  return await externalApiService.request({
+    method: HttpMethod.POST,
+    endPoint: '/auth/delete-account',
+    data: body,
+    headers: { 'x-lang': `${lang}`, Authorization: authorization }
+  })
+}
+
 export {
+  acceptTerms,
+  deleteAccount,
   registerUser,
   forgotPassword,
   resetPassword,

@@ -55,7 +55,37 @@ with it and rejects the sign-in if the backend does. A `{ requires2FA, preAuthTo
 `POST /proxy/login-verify-2fa` for the real token set before calling `signIn` the same way. Don't
 confuse this with `/settings/security/2fa` — that page enables 2FA from an
 already-authenticated session (the old `/profile/2fa` and `/profile/verify-2fa` URLs redirect
-there); it's unrelated to the login gate.
+there); it's unrelated to the login gate. Login is email/password only (`CredentialsProvider`);
+there is no Google login.
+
+#### Legal and delete account
+
+Design `../docs/architecture/legal-y-eliminar-cuenta.md` (ADRs 0003/0004), screens = design 23.
+- `/privacidad` and `/terminos` are public (allowlisted in `src/middleware.ts`; Google's consent
+  screen links to them). Their text is bilingual React in `src/components/legal/`
+  (`PrivacyContent.{es,en}.tsx`, `TermsContent.{es,en}.tsx`, rendered in `LegalDoc`). Changing
+  either text means bumping `LEGAL_VERSION` in `LegalDoc.tsx` **and** the backend's
+  (`src/module/auth/legal.constants.ts`) to the same value — the backend's is the one that asks
+  users to accept again. Linked from the login footer and Más → Legal.
+- Register: `AcceptTermsCheckbox` sits right before the submit button; nothing is sent until it's
+  checked, and the body carries `acceptTerms: true`.
+- `TermsGate` wraps everything inside `AppShell`: while `GET auth/profile` says
+  `needsTermsAcceptance`, it replaces the app with the "Antes de seguir" screen (accept →
+  `POST /proxy/accept-terms` + revalidate the profile, or sign out). The front never compares
+  versions itself.
+- Gmail (`settings/gmail.tsx`): `GmailConsentSheet` explains what is read and kept before going to
+  Google (informative only). A 403 from sync-now shows a `termsNotAccepted` toast; a 403 on
+  `pages/api/gmail/callback.ts` redirects to `?gmail=error&reason=terms_not_accepted`.
+- Seguridad: `DeleteAccountSheet` → `POST /proxy/delete-account` with the TOTP code (2FA on,
+  sent on the sixth digit) or the password. The re-auth is the confirmation (no `ConfirmSheet`).
+  204 → `signOutAndUnsubscribePush` to `/auth/login?accountDeleted=1` (banner in `LoginView`);
+  401 → inline error; 400 → no password, offer to create one; 409 → sync in progress, retry
+  (the code wasn't spent); 503 → Google didn't confirm the Gmail revoke, nothing deleted (with
+  2FA the code is cleared: wait for the next one); 429 → too many attempts.
+- e2e: `legal.spec.ts` and `delete-account.spec.ts`; `fake-backend.mjs` keys behavior off the
+  email (`terms.<id>@…` hasn't accepted, `twofa.<id>@…` has 2FA) and the delete factor
+  (`wrong`/`000000` → 401, `busy`/`409409` → 409, `google-down`/`503503` → 503,
+  `no-password` → 400, `too-many` → 429).
 
 #### App shell and UI conventions (mobile wave 4)
 
@@ -276,7 +306,7 @@ iOS/iPadOS Safari only exposes push to the Home-Screen-installed app (iOS 16.4+)
   queue), `fixed-expenses` (recurring costs — CRUD plus a "mark as paid" action that generates a
   `Transaction`, see `prospero-backend/CLAUDE.md`'s `fixed-expenses` module), `more` ("Más"),
   `settings/*` (profile, budget, notifications, gmail, shortcut, security, security/2fa),
-  `welcome`, `budget-calculator`, `goals` ("Metas: próximamente" — the spec marks savings goals
+  `welcome`, `privacidad`/`terminos` (public), `budget-calculator`, `goals` ("Metas: próximamente" — the spec marks savings goals
   as post-MVP; nothing hardcoded is shown), `_offline`, `500`. All are static (`getStaticProps`
   for translations) and fetch per-user data in the browser — see "API proxy pattern" for the two
   exceptions.

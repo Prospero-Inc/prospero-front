@@ -86,7 +86,10 @@ export async function middleware(req: NextRequest) {
     pathname.startsWith('/auth/verify-account') ||
     pathname.startsWith('/auth/reset-password') ||
     pathname === '/_offline' ||
-    pathname === '/500'
+    pathname === '/500' ||
+    // Legal pages: Google's consent screen and the register form link here.
+    pathname === '/privacidad' ||
+    pathname === '/terminos'
 
   const isProtectedPage = !isAuthPage && !isPublicPage
   if (pathname === '/') return redirectTo('/dashboard')
