@@ -203,7 +203,30 @@
     "everywhereHelp": "Useful if you lost a phone or signed in on someone else's computer.",
     "everywhereTitle": "Sign out of all devices?",
     "everywhereDescription": "You'll have to sign in again on every phone and computer, this one included. The others drop out within 15 minutes.",
-    "everywhereConfirm": "Sign out everywhere"
+    "everywhereConfirm": "Sign out everywhere",
+    "delete": {
+      "group": "Account",
+      "row": "Delete account",
+      "help": "Erases your movements, income, fixed expenses and connections. It can’t be undone.",
+      "title": "Delete account",
+      "intro": "This erases for good:",
+      "items": {
+        "movements": "your movements and income",
+        "fixed": "your fixed expenses and reconciliations",
+        "connections": "banks, cards, Shortcut and alerts"
+      },
+      "gmail": "We also disconnect Gmail at Google.",
+      "irreversible": "It can’t be undone.",
+      "codeLabel": "Code from your authenticator app",
+      "passwordLabel": "Your password",
+      "confirm": "Delete my account",
+      "wrongPassword": "That password isn’t right.",
+      "noPassword": "Your account has no password. First create one with \"Change password\", then come back to delete it.",
+      "syncInProgress": "We’re syncing your Gmail. Try again in a minute.",
+      "googleDown": "Google didn’t confirm disconnecting Gmail, so nothing was deleted. Try again in a while.",
+      "googleDownCode": "Google didn’t confirm disconnecting Gmail, so nothing was deleted. Wait for the next code in your app (about 30 seconds) and try again.",
+      "tooManyAttempts": "Too many attempts. Try again in 15 minutes."
+    }
   },
   "twoFactorSetup": {
     "title": "Turn on 2FA",

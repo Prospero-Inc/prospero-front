@@ -203,7 +203,30 @@
     "everywhereHelp": "Útil si perdiste un celular o iniciaste sesión en una computadora ajena.",
     "everywhereTitle": "¿Cerrar sesión en todos los dispositivos?",
     "everywhereDescription": "Vas a tener que volver a iniciar sesión en cada celular y computadora, también en este. Los demás se desconectan en menos de 15 minutos.",
-    "everywhereConfirm": "Cerrar sesión en todos"
+    "everywhereConfirm": "Cerrar sesión en todos",
+    "delete": {
+      "group": "Cuenta",
+      "row": "Eliminar cuenta",
+      "help": "Borra tus movimientos, ingresos, fijos y conexiones. No se puede deshacer.",
+      "title": "Eliminar cuenta",
+      "intro": "Se borran para siempre:",
+      "items": {
+        "movements": "tus movimientos e ingresos",
+        "fixed": "tus gastos fijos y cuadres",
+        "connections": "bancos, tarjetas, Atajo y avisos"
+      },
+      "gmail": "También desconectamos Gmail en Google.",
+      "irreversible": "No se puede deshacer.",
+      "codeLabel": "Código de tu app de autenticación",
+      "passwordLabel": "Tu contraseña",
+      "confirm": "Eliminar mi cuenta",
+      "wrongPassword": "La contraseña no es correcta.",
+      "noPassword": "Tu cuenta no tiene contraseña. Primero creá una con \"Cambiar contraseña\" y después volvé a eliminarla.",
+      "syncInProgress": "Estamos sincronizando tu Gmail. Probá de nuevo en un minuto.",
+      "googleDown": "Google no confirmó la desconexión de Gmail y no borramos nada. Probá de nuevo en un rato.",
+      "googleDownCode": "Google no confirmó la desconexión de Gmail y no borramos nada. Esperá el siguiente código de tu app (unos 30 segundos) y probá de nuevo.",
+      "tooManyAttempts": "Demasiados intentos. Probá de nuevo en 15 minutos."
+    }
   },
   "twoFactorSetup": {
     "title": "Activar 2FA",
