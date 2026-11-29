@@ -69,7 +69,19 @@ const resendVerification = async (
   })
 }
 
+/** Records that the signed-in user accepted the current legal version
+ * (the backend picks the version). 204, idempotent. */
+const acceptTerms = async (_ignore: unknown, params: Params | unknown) => {
+  const { lang, authorization } = params as Params
+  return await externalApiService.request({
+    method: HttpMethod.POST,
+    endPoint: '/auth/accept-terms',
+    headers: { 'x-lang': `${lang}`, Authorization: authorization }
+  })
+}
+
 export {
+  acceptTerms,
   registerUser,
   forgotPassword,
   resetPassword,

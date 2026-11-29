@@ -1,3 +1,4 @@
+import { TermsGate } from '@/components/legal/TermsGate'
 import { QuickAddProvider } from '@/components/quick-add'
 import { OfflineBanner } from '@/components/states/OfflineBanner'
 import { MobileNav } from '@/components/ui/MobileNav'
@@ -48,25 +49,27 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
   const hasTabBar = hasTabBarOn(pathname)
   const { surface } = useAppShellTitle()
   return (
-    <QuickAddProvider>
-      <Box
-        minH="100dvh"
-        bg={{ base: surface ? 'bg.surface' : 'bg.canvas', md: 'bg.canvas' }}
-      >
-        <SidebarContent display={{ base: 'none', md: 'block' }} />
-        <Box ml={{ base: 0, md: 60 }}>
-          <OfflineBanner />
-        </Box>
-        <MobileNav />
+    <TermsGate>
+      <QuickAddProvider>
         <Box
-          ml={{ base: 0, md: 60 }}
-          p={{ base: 0, md: 4 }}
-          pb={{ base: hasTabBar ? TAB_BAR_SPACE : 4, md: 4 }}
+          minH="100dvh"
+          bg={{ base: surface ? 'bg.surface' : 'bg.canvas', md: 'bg.canvas' }}
         >
-          {children}
+          <SidebarContent display={{ base: 'none', md: 'block' }} />
+          <Box ml={{ base: 0, md: 60 }}>
+            <OfflineBanner />
+          </Box>
+          <MobileNav />
+          <Box
+            ml={{ base: 0, md: 60 }}
+            p={{ base: 0, md: 4 }}
+            pb={{ base: hasTabBar ? TAB_BAR_SPACE : 4, md: 4 }}
+          >
+            {children}
+          </Box>
+          {hasTabBar && <BottomTabBar display={{ base: 'flex', md: 'none' }} />}
         </Box>
-        {hasTabBar && <BottomTabBar display={{ base: 'flex', md: 'none' }} />}
-      </Box>
-    </QuickAddProvider>
+      </QuickAddProvider>
+    </TermsGate>
   )
 }

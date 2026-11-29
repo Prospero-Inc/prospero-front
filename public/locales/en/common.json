@@ -607,6 +607,17 @@
     "termsTitle": "Terms of use",
     "privacyLink": "Privacy",
     "termsLink": "Terms",
-    "accept": "I accept the <terms>Terms of use</terms> and the <privacy>Privacy policy</privacy>."
+    "accept": "I accept the <terms>Terms of use</terms> and the <privacy>Privacy policy</privacy>.",
+    "gate": {
+      "title": "Before you continue",
+      "lead": "We updated how we look after your data. Read the key points and accept to keep using Prospero.",
+      "points": {
+        "data": "We only keep what your budget needs. We don’t sell your data.",
+        "gmail": "If you connect Gmail, we only read your banks’ alerts, and can’t write or delete anything.",
+        "delete": "You can delete your account and all your data whenever you want, in Security."
+      },
+      "accept": "Accept and continue",
+      "error": "We couldn’t save your acceptance"
+    }
   }
 }

@@ -14,6 +14,9 @@ export interface Profile {
   needsPercent: number
   wantsPercent: number
   savingsPercent: number
+  /** The backend's LEGAL_VERSION differs from the one this user accepted:
+   * TermsGate asks again before the app. */
+  needsTermsAcceptance: boolean
 }
 
 export interface UpdateProfileData {

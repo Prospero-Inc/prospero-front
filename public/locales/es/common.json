@@ -607,6 +607,17 @@
     "termsTitle": "Términos de uso",
     "privacyLink": "Privacidad",
     "termsLink": "Términos",
-    "accept": "Acepto los <terms>Términos de uso</terms> y la <privacy>Política de privacidad</privacy>."
+    "accept": "Acepto los <terms>Términos de uso</terms> y la <privacy>Política de privacidad</privacy>.",
+    "gate": {
+      "title": "Antes de seguir",
+      "lead": "Actualizamos cómo cuidamos tus datos. Leé lo importante y aceptá para seguir usando Prospero.",
+      "points": {
+        "data": "Guardamos solo lo que hace falta para tu presupuesto. No vendemos tus datos.",
+        "gmail": "Si conectás Gmail, solo leemos los avisos de tus bancos, sin poder escribir ni borrar.",
+        "delete": "Podés eliminar tu cuenta y todos tus datos cuando quieras, en Seguridad."
+      },
+      "accept": "Aceptar y continuar",
+      "error": "No pudimos guardar tu aceptación"
+    }
   }
 }
