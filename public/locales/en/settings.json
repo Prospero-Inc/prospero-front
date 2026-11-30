@@ -170,7 +170,7 @@
     "income": "Detected income",
     "incomeHint": "When a deposit arrives",
     "fixedExpenses": "Fixed expenses due",
-    "fixedExpensesHint": "On the due day, if not marked as paid",
+    "fixedExpensesHint": "The day before and on the due day, until marked as paid",
     "needsGmail": "Connect Gmail to get this alert",
     "email": "Email backup",
     "emailToggle": "Email me",

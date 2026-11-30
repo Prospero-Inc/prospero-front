@@ -20,7 +20,7 @@
     "dueDayValue": "Day {{day}} of each month",
     "dueDayLast": "Last day of the month",
     "invalidAmount": "Enter an amount above 0, with up to 2 decimals.",
-    "reminderHint": "We'll remind you on the due day if it isn't marked as paid.",
+    "reminderHint": "We'll remind you the day before and on the due day, until you mark it as paid.",
     "moreOptions": "More options",
     "fewerOptions": "Fewer options",
     "descriptionPlaceholder": "E.g. 50 Mbps plan"

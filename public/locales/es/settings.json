@@ -170,7 +170,7 @@
     "income": "Ingresos detectados",
     "incomeHint": "Cuando llega un depósito",
     "fixedExpenses": "Gastos fijos que vencen",
-    "fixedExpensesHint": "El día que vencen, si no los marcaste como pagados",
+    "fixedExpensesHint": "Un día antes y el día que vencen, hasta que los marques como pagados",
     "needsGmail": "Conectá Gmail para recibir este aviso",
     "email": "Respaldo por correo",
     "emailToggle": "Avisarme por correo",

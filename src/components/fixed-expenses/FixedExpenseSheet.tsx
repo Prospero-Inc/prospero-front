@@ -51,7 +51,7 @@ export const FixedExpenseSheet = ({
   const [name, setName] = useState('')
   const [category, setCategory] = useState<BudgetCategory | null>(null)
   const [dueDay, setDueDay] = useState(1)
-  const [reminder, setReminder] = useState(false)
+  const [reminder, setReminder] = useState(true)
   const [description, setDescription] = useState('')
   const [showMore, setShowMore] = useState(false)
   const isEditing = fixedExpense !== null
@@ -69,7 +69,7 @@ export const FixedExpenseSheet = ({
     setName(fixedExpense?.name ?? '')
     setCategory(fixedExpense?.budgetCategory ?? null)
     setDueDay(fixedExpense ? dueDayOf(fixedExpense.dueDate) : 1)
-    setReminder(fixedExpense?.reminder ?? false)
+    setReminder(fixedExpense?.reminder ?? true)
     setDescription(fixedExpense?.description ?? '')
     setShowMore(!!fixedExpense?.description)
   }, [isOpen, fixedExpense])
