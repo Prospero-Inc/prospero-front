@@ -57,4 +57,6 @@ COPY --from=builder /usr/src/app/public ./public
 COPY --from=builder /usr/src/app/next.config.js ./next.config.js
 COPY --from=builder /usr/src/app/next-i18next.config.js ./next-i18next.config.js
 
-CMD pnpm start
+# next directly (not pnpm): pnpm writes to its home and the prod compose
+# mounts the filesystem read-only. Exec form so SIGTERM reaches Next.
+CMD ["node", "node_modules/next/dist/bin/next", "start"]
