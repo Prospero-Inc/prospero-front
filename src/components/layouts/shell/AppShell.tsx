@@ -9,6 +9,7 @@ import type { ReactNode } from 'react'
 
 import { useAppShellTitle } from './AppShellTitle'
 import { BottomTabBar } from './BottomTabBar'
+import { PrefetchTabs } from './PrefetchTabs'
 
 /** Routes rendered inside the app shell (menus, tab bar). */
 const APP_SHELL_ROUTES = [
@@ -51,6 +52,7 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
   return (
     <TermsGate>
       <QuickAddProvider>
+        <PrefetchTabs />
         <Box
           minH="100dvh"
           bg={{ base: surface ? 'bg.surface' : 'bg.canvas', md: 'bg.canvas' }}

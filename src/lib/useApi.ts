@@ -1,7 +1,7 @@
 import { HttpMethod } from '@/enums'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/router'
-import useSWR, { useSWRConfig } from 'swr'
+import useSWR, { type SWRConfiguration, useSWRConfig } from 'swr'
 
 import { localApiService } from './localApiService'
 
@@ -27,7 +27,11 @@ const toQueryString = (query: Query = {}): string =>
  * the query). The access token isn't part of the key: it rotates every 15
  * minutes and the fetcher always reads the current one.
  */
-export const useApi = <T>(path: string | null, query?: Query) => {
+export const useApi = <T>(
+  path: string | null,
+  query?: Query,
+  config?: SWRConfiguration<T>
+) => {
   const { data: session } = useSession()
   const { locale } = useRouter()
   const token = session?.accessToken
@@ -43,7 +47,8 @@ export const useApi = <T>(path: string | null, query?: Query) => {
           Authorization: `Bearer ${token}`,
           'x-lang': locale ?? 'es'
         }
-      })
+      }),
+    config
   )
 }
 
